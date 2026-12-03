@@ -1,138 +1,1331 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#e9e9e5" />
-  <meta name="description" content="Mohammed Hafiz Maltiti Hassan — IT graduate, technology enthusiast, builder and problem solver based in Ghana." />
+  <meta name="description"
+    content="Mohammed Hafiz Maltiti Hassan — IT graduate, technology enthusiast, builder and problem solver based in Ghana." />
   <title>Hafiz — Curious by nature. Practical by design.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <style>
-    :root{
-      --paper:#e9e9e5;--ink:#171816;--muted:#777a73;--line:rgba(23,24,22,.17);
-      --acid:#d5ff38;--red:#ff4c36;--white:#f8f8f4;--mono:"DM Mono",monospace;
-      --sans:"Manrope",Arial,sans-serif;--pad:clamp(22px,5vw,76px);
+    :root {
+      --paper: #e9e9e5;
+      --ink: #171816;
+      --muted: #777a73;
+      --line: rgba(23, 24, 22, .17);
+      --acid: #d5ff38;
+      --red: #ff4c36;
+      --white: #f8f8f4;
+      --mono: "DM Mono", monospace;
+      --sans: "Manrope", Arial, sans-serif;
+      --pad: clamp(22px, 5vw, 76px);
     }
-    *{box-sizing:border-box}html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
-    a{color:inherit;text-decoration:none}button{font:inherit}
-    ::selection{background:var(--acid);color:var(--ink)}
-    .noise{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
-    .topbar{height:78px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5}
-    .brand{font-weight:800;letter-spacing:-.08em;font-size:23px}.brand span{color:var(--red)}
-    .nav{display:flex;gap:clamp(16px,3vw,42px);font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em}
-    .nav a{opacity:.65;transition:opacity .2s}.nav a:hover{opacity:1}
-    .availability{font:10px var(--mono);display:flex;align-items:center;gap:9px;text-transform:uppercase}
-    .pulse{width:7px;height:7px;background:#76a51a;border-radius:50%;box-shadow:0 0 0 4px rgba(118,165,26,.13)}
-    .hero{min-height:calc(100svh - 78px);padding:clamp(54px,8vh,100px) var(--pad) 48px;display:grid;grid-template-columns:1.25fr .75fr;position:relative;overflow:hidden}
-    .eyebrow,.micro{font:10px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
-    .hero h1{font-size:clamp(64px,11.5vw,174px);line-height:.82;letter-spacing:-.105em;margin:45px 0 32px;font-weight:800;position:relative;z-index:2}
-    .hero h1 .outline{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-    .hero h1 .dot{color:var(--red);-webkit-text-stroke:0}
-    .hero-bottom{display:flex;align-items:flex-end;gap:30px;max-width:670px}
-    .hero-bottom p{font-size:clamp(15px,1.45vw,19px);line-height:1.65;max-width:470px;margin:0}
-    .hero-bottom p strong{font-weight:800}
-    .round-link{width:74px;height:74px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;flex:none;transition:.3s}
-    .round-link:hover{background:var(--acid);transform:rotate(45deg)}
-    .hero-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:360px}
-    .orbit{width:min(34vw,430px);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;position:relative;display:grid;place-items:center;animation:slowspin 42s linear infinite}
-    .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid var(--line);border-radius:50%}
-    .orbit:before{inset:13%}.orbit:after{inset:29%}
-    .core{width:30%;aspect-ratio:1;background:var(--ink);color:var(--acid);display:grid;place-items:center;font:clamp(28px,4vw,52px) var(--mono);letter-spacing:-.12em;border-radius:50%;z-index:1;box-shadow:0 0 0 13px var(--paper),0 0 0 14px var(--line)}
-    .orbit-label{position:absolute;top:8%;left:50%;transform:translateX(-50%);font:9px var(--mono);letter-spacing:.13em;white-space:nowrap;background:var(--paper);padding:4px 9px}
-    .orbit-tag{position:absolute;font:9px var(--mono);text-transform:uppercase;background:var(--acid);padding:7px 10px;z-index:2}
-    .tag-a{top:24%;right:-4%}.tag-b{bottom:19%;left:-7%;background:var(--white)}
-    .hero-index{position:absolute;right:var(--pad);bottom:48px;font:10px var(--mono);color:var(--muted)}
-    .scroll-note{position:absolute;bottom:48px;left:var(--pad);font:10px var(--mono);text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}
-    .scroll-note:before{content:"";width:36px;height:1px;background:var(--ink)}
-    section{padding:clamp(80px,12vw,160px) var(--pad)}
-    .section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:25px;margin-bottom:65px}
-    .section-head h2{font-size:clamp(42px,7vw,94px);letter-spacing:-.085em;line-height:.92;margin:18px 0 0;max-width:800px}
-    .section-no{font:11px var(--mono);color:var(--muted);padding-top:5px}
-    .about{background:var(--ink);color:var(--white);position:relative;overflow:hidden}
-    .about .eyebrow,.about .section-no{color:#a4a79e}
-    .about-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:8vw;align-items:start}
-    .about-stamp{border:1px solid rgba(255,255,255,.25);aspect-ratio:1;max-width:310px;display:flex;flex-direction:column;justify-content:space-between;padding:22px;position:relative}
-    .stamp-symbol{font:clamp(55px,9vw,110px) var(--mono);letter-spacing:-.16em;color:var(--acid);line-height:1}
-    .stamp-bottom{display:flex;justify-content:space-between;font:9px var(--mono);color:#a4a79e;text-transform:uppercase}
-    .about-copy{max-width:760px}
-    .about-copy .lead{font-size:clamp(23px,3.1vw,42px);line-height:1.35;letter-spacing:-.045em;margin:0 0 30px}
-    .about-copy p:not(.lead){font-size:15px;line-height:1.9;color:#b9bcb3;max-width:660px}
-    .about-copy em{color:var(--acid);font-style:normal}
-    .values{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
-    .pill{border:1px solid rgba(255,255,255,.24);border-radius:100px;padding:10px 15px;font:10px var(--mono);text-transform:uppercase;color:#d7d9d2}
-    .services{background:var(--acid)}
-    .services .eyebrow,.services .section-no{color:#555c35}
-    .service-list{border-top:1px solid rgba(23,24,22,.3)}
-    .service{display:grid;grid-template-columns:70px 1fr 1fr 35px;gap:25px;align-items:center;padding:27px 0;border-bottom:1px solid rgba(23,24,22,.3);transition:padding .25s}
-    .service:hover{padding-left:14px}
-    .service-num{font:11px var(--mono);color:#62694a}
-    .service h3{font-size:clamp(21px,3vw,34px);letter-spacing:-.06em;margin:0}
-    .service p{font-size:13px;line-height:1.65;color:#4e5438;max-width:400px;margin:0}
-    .service-arrow{font-size:23px;text-align:right}
-    .work{background:var(--paper)}
-    .work-intro{max-width:420px;font-size:14px;line-height:1.8;color:var(--muted);margin-top:18px}
-    .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .project{min-height:440px;background:var(--white);padding:28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;isolation:isolate}
-    .project:nth-child(2){background:#d8d8d2}.project:nth-child(3){background:#171816;color:white}.project:nth-child(4){background:#d5ff38}
-    .project-top{display:flex;justify-content:space-between;font:10px var(--mono);text-transform:uppercase;position:relative;z-index:2}
-    .project h3{font-size:clamp(32px,5vw,62px);line-height:.94;letter-spacing:-.08em;max-width:430px;margin:0;position:relative;z-index:2}
-    .project p{font-size:13px;line-height:1.7;max-width:380px;opacity:.72;position:relative;z-index:2}
-    .project-foot{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
-    .project-type{font:9px var(--mono);text-transform:uppercase;letter-spacing:.1em}
-    .project-mark{width:84px;height:84px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font:20px var(--mono);transition:.35s}
-    .project:hover .project-mark{transform:rotate(45deg);background:var(--acid);color:var(--ink);border-color:var(--acid)}
-    .graphic{position:absolute;z-index:-1;opacity:.12;right:5%;top:18%;width:52%;aspect-ratio:1;border:1px solid currentColor;border-radius:50%}
-    .graphic:before,.graphic:after{content:"";position:absolute;inset:15%;border:1px solid currentColor;border-radius:50%}
-    .graphic:after{inset:32%}
-    .project:nth-child(2) .graphic{border-radius:0;transform:rotate(45deg);border-width:2px}
-    .project:nth-child(3) .graphic{opacity:.3;border-style:dashed}
-    .project:nth-child(4) .graphic{border-radius:0;transform:rotate(45deg);border-width:2px}
-    .timeline{background:#d8d8d2}
-    .timeline-grid{display:grid;grid-template-columns:1fr 1fr;gap:8vw}
-    .timeline-intro{font-size:clamp(23px,3vw,38px);line-height:1.35;letter-spacing:-.04em;max-width:470px}
-    .timeline-items{border-top:1px solid var(--line)}
-    .timeline-item{display:grid;grid-template-columns:100px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
-    .timeline-item time{font:10px var(--mono);color:var(--muted);padding-top:5px}
-    .timeline-item h3{font-size:18px;letter-spacing:-.04em;margin:0 0 6px}
-    .timeline-item p{font-size:12px;line-height:1.7;color:#666960;margin:0}
-    .toolkit{background:var(--white)}
-    .toolkit-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-    .tool{min-height:130px;padding:20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
-    .tool small{font:9px var(--mono);color:var(--muted);text-transform:uppercase}
-    .tool strong{font-size:clamp(15px,1.8vw,22px);letter-spacing:-.05em}
-    .contact{background:var(--red);color:var(--ink);padding-bottom:38px}
-    .contact .eyebrow,.contact .section-no{color:#652b23}
-    .contact h2{font-size:clamp(55px,11vw,150px);line-height:.83;letter-spacing:-.105em;max-width:1050px;margin:35px 0 55px}
-    .contact-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;border-top:1px solid rgba(23,24,22,.35);padding-top:24px}
-    .contact-row p{font-size:14px;line-height:1.7;max-width:350px}
-    .contact-links{display:flex;gap:10px;flex-wrap:wrap}
-    .contact-links a{border:1px solid rgba(23,24,22,.55);padding:13px 17px;border-radius:100px;font:10px var(--mono);text-transform:uppercase;transition:.2s}
-    .contact-links a:hover{background:var(--ink);color:white}
-    footer{background:var(--red);padding:25px var(--pad) 35px;display:flex;justify-content:space-between;gap:20px;font:9px var(--mono);text-transform:uppercase;border-top:1px solid rgba(23,24,22,.35)}
-    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-    .reveal.visible{opacity:1;transform:none}
-    @keyframes slowspin{to{transform:rotate(360deg)}}
-    @media(max-width:850px){
-      .hero{grid-template-columns:1fr;min-height:auto;padding-bottom:110px}.hero-art{position:absolute;right:-10%;top:25%;opacity:.28;width:55%;pointer-events:none}.orbit{width:100%}.hero h1{font-size:clamp(65px,17vw,130px);margin-top:55px}.hero-bottom{max-width:560px}.hero-index{bottom:35px}.scroll-note{bottom:35px}
-      .about-grid,.timeline-grid{grid-template-columns:1fr}.about-stamp{max-width:220px}.project{min-height:380px}.toolkit-grid{grid-template-columns:repeat(2,1fr)}
+
+    * {
+      box-sizing: border-box
     }
-    @media(max-width:560px){
-      .topbar{height:66px}.nav{gap:13px;font-size:9px}.availability{display:none}
-      .hero{min-height:690px;padding-top:60px}.hero h1{font-size:clamp(62px,18vw,100px);margin:60px 0 28px}.hero-art{top:34%;right:-26%;width:76%;opacity:.18}.hero-bottom{align-items:flex-start}.hero-bottom p{font-size:14px}.round-link{width:55px;height:55px}
-      section{padding:82px 22px}.section-head{margin-bottom:42px}.section-head h2{font-size:53px}.service{grid-template-columns:30px 1fr 25px;gap:12px;padding:22px 0}.service p{grid-column:2;grid-row:2}.service-arrow{grid-column:3;grid-row:1}.project-grid{grid-template-columns:1fr}.project{min-height:390px;padding:22px}.project h3{font-size:48px}.timeline-item{grid-template-columns:76px 1fr}.tool{min-height:105px;padding:14px}.contact h2{font-size:clamp(58px,17vw,92px)}.contact-row{align-items:flex-start;flex-direction:column}.contact-links a{padding:12px 14px}footer{flex-direction:column}
+
+    html {
+      scroll-behavior: smooth
     }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow-x: hidden
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font: inherit
+    }
+
+    ::selection {
+      background: var(--acid);
+      color: var(--ink)
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      opacity: .13;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")
+    }
+
+    .topbar {
+      height: 78px;
+      padding: 0 var(--pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 5
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: -.08em;
+      font-size: 23px
+    }
+
+    .brand span {
+      color: var(--red)
+    }
+
+    .nav {
+      display: flex;
+      gap: clamp(16px, 3vw, 42px);
+      font: 11px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .06em
+    }
+
+    .nav a {
+      opacity: .65;
+      transition: opacity .2s
+    }
+
+    .nav a:hover {
+      opacity: 1
+    }
+
+    .availability {
+      font: 10px var(--mono);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-transform: uppercase
+    }
+
+    .pulse {
+      width: 7px;
+      height: 7px;
+      background: #76a51a;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(118, 165, 26, .13)
+    }
+
+    .hero {
+      min-height: calc(100svh - 78px);
+      padding: clamp(54px, 8vh, 100px) var(--pad) 48px;
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      position: relative;
+      overflow: hidden
+    }
+
+    .eyebrow,
+    .micro {
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--muted)
+    }
+
+    .hero h1 {
+      font-size: clamp(64px, 11.5vw, 174px);
+      line-height: .82;
+      letter-spacing: -.105em;
+      margin: 45px 0 32px;
+      font-weight: 800;
+      position: relative;
+      z-index: 2
+    }
+
+    .hero h1 .outline {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--ink)
+    }
+
+    .hero h1 .dot {
+      color: var(--red);
+      -webkit-text-stroke: 0
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      gap: 30px;
+      max-width: 670px
+    }
+
+    .hero-bottom p {
+      font-size: clamp(15px, 1.45vw, 19px);
+      line-height: 1.65;
+      max-width: 470px;
+      margin: 0
+    }
+
+    .hero-bottom p strong {
+      font-weight: 800
+    }
+
+    .round-link {
+      width: 74px;
+      height: 74px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex: none;
+      transition: .3s
+    }
+
+    .round-link:hover {
+      background: var(--acid);
+      transform: rotate(45deg)
+    }
+
+    .hero-art {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px
+    }
+
+    .orbit {
+      width: min(34vw, 430px);
+      aspect-ratio: 1;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      position: relative;
+      display: grid;
+      place-items: center;
+      animation: slowspin 42s linear infinite
+    }
+
+    .orbit:before,
+    .orbit:after {
+      content: "";
+      position: absolute;
+      border: 1px solid var(--line);
+      border-radius: 50%
+    }
+
+    .orbit:before {
+      inset: 13%
+    }
+
+    .orbit:after {
+      inset: 29%
+    }
+
+    .core {
+      width: 30%;
+      aspect-ratio: 1;
+      background: var(--ink);
+      color: var(--acid);
+      display: grid;
+      place-items: center;
+      font: clamp(28px, 4vw, 52px) var(--mono);
+      letter-spacing: -.12em;
+      border-radius: 50%;
+      z-index: 1;
+      box-shadow: 0 0 0 13px var(--paper), 0 0 0 14px var(--line)
+    }
+
+    .orbit-label {
+      position: absolute;
+      top: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+      font: 9px var(--mono);
+      letter-spacing: .13em;
+      white-space: nowrap;
+      background: var(--paper);
+      padding: 4px 9px
+    }
+
+    .orbit-tag {
+      position: absolute;
+      font: 9px var(--mono);
+      text-transform: uppercase;
+      background: var(--acid);
+      padding: 7px 10px;
+      z-index: 2
+    }
+
+    .tag-a {
+      top: 24%;
+      right: -4%
+    }
+
+    .tag-b {
+      bottom: 19%;
+      left: -7%;
+      background: var(--white)
+    }
+
+    .hero-index {
+      position: absolute;
+      right: var(--pad);
+      bottom: 48px;
+      font: 10px var(--mono);
+      color: var(--muted)
+    }
+
+    .scroll-note {
+      position: absolute;
+      bottom: 48px;
+      left: var(--pad);
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .scroll-note:before {
+      content: "";
+      width: 36px;
+      height: 1px;
+      background: var(--ink)
+    }
+
+    section {
+      padding: clamp(80px, 12vw, 160px) var(--pad)
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 25px;
+      margin-bottom: 65px
+    }
+
+    .section-head h2 {
+      font-size: clamp(42px, 7vw, 94px);
+      letter-spacing: -.085em;
+      line-height: .92;
+      margin: 18px 0 0;
+      max-width: 800px
+    }
+
+    .section-no {
+      font: 11px var(--mono);
+      color: var(--muted);
+      padding-top: 5px
+    }
+
+    .about {
+      background: var(--ink);
+      color: var(--white);
+      position: relative;
+      overflow: hidden
+    }
+
+    .about .eyebrow,
+    .about .section-no {
+      color: #a4a79e
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 8vw;
+      align-items: start
+    }
+
+    .about-stamp {
+      border: 1px solid rgba(255, 255, 255, .25);
+      aspect-ratio: 1;
+      max-width: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      position: relative
+    }
+
+    .stamp-symbol {
+      font: clamp(55px, 9vw, 110px) var(--mono);
+      letter-spacing: -.16em;
+      color: var(--acid);
+      line-height: 1
+    }
+
+    .stamp-bottom {
+      display: flex;
+      justify-content: space-between;
+      font: 9px var(--mono);
+      color: #a4a79e;
+      text-transform: uppercase
+    }
+
+    .about-copy {
+      max-width: 760px
+    }
+
+    .about-copy .lead {
+      font-size: clamp(23px, 3.1vw, 42px);
+      line-height: 1.35;
+      letter-spacing: -.045em;
+      margin: 0 0 30px
+    }
+
+    .about-copy p:not(.lead) {
+      font-size: 15px;
+      line-height: 1.9;
+      color: #b9bcb3;
+      max-width: 660px
+    }
+
+    .about-copy em {
+      color: var(--acid);
+      font-style: normal
+    }
+
+    .values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 34px
+    }
+
+    .pill {
+      border: 1px solid rgba(255, 255, 255, .24);
+      border-radius: 100px;
+      padding: 10px 15px;
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      color: #d7d9d2
+    }
+
+    .services {
+      background: var(--acid)
+    }
+
+    .services .eyebrow,
+    .services .section-no {
+      color: #555c35
+    }
+
+    .service-list {
+      border-top: 1px solid rgba(23, 24, 22, .3)
+    }
+
+    .service {
+      display: grid;
+      grid-template-columns: 70px 1fr 1fr 35px;
+      gap: 25px;
+      align-items: center;
+      padding: 27px 0;
+      border-bottom: 1px solid rgba(23, 24, 22, .3);
+      transition: padding .25s
+    }
+
+    .service:hover {
+      padding-left: 14px
+    }
+
+    .service-num {
+      font: 11px var(--mono);
+      color: #62694a
+    }
+
+    .service h3 {
+      font-size: clamp(21px, 3vw, 34px);
+      letter-spacing: -.06em;
+      margin: 0
+    }
+
+    .service p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #4e5438;
+      max-width: 400px;
+      margin: 0
+    }
+
+    .service-arrow {
+      font-size: 23px;
+      text-align: right
+    }
+
+    .work {
+      background: var(--paper)
+    }
+
+    .work-intro {
+      max-width: 420px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-top: 18px
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px
+    }
+
+    .project {
+      min-height: 440px;
+      background: var(--white);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate
+    }
+
+    .project:nth-child(2),
+    .project:nth-child(6) {
+      background: #d8d8d2
+    }
+
+    .project:nth-child(3),
+    .project:nth-child(7) {
+      background: #171816;
+      color: white
+    }
+
+    .project:nth-child(4) {
+      background: #d5ff38
+    }
+
+    .project:nth-child(7) {
+      grid-column: 1 / -1;
+      min-height: 360px
+    }
+
+    .project:nth-child(7) h3 {
+      max-width: 720px
+    }
+
+    .project:nth-child(7) p {
+      max-width: 560px
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      position: relative;
+      z-index: 2
+    }
+
+    .project h3 {
+      font-size: clamp(32px, 5vw, 62px);
+      line-height: .94;
+      letter-spacing: -.08em;
+      max-width: 430px;
+      margin: 0;
+      position: relative;
+      z-index: 2
+    }
+
+    .project p {
+      font-size: 13px;
+      line-height: 1.7;
+      max-width: 380px;
+      opacity: .72;
+      position: relative;
+      z-index: 2
+    }
+
+    .project-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      position: relative;
+      z-index: 2
+    }
+
+    .project-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .project-type {
+      font: 9px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .1em
+    }
+
+    .project-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap
+    }
+
+    .project-links a {
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 2px;
+      opacity: .78;
+      transition: opacity .2s
+    }
+
+    .project-links a:hover {
+      opacity: 1
+    }
+
+    .project-mark {
+      width: 84px;
+      height: 84px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font: 20px var(--mono);
+      flex: none;
+      transition: .35s
+    }
+
+    .project:hover .project-mark {
+      transform: rotate(45deg);
+      background: var(--acid);
+      color: var(--ink);
+      border-color: var(--acid)
+    }
+
+    .project:nth-child(4):hover .project-mark {
+      background: var(--ink);
+      color: var(--acid);
+      border-color: var(--ink)
+    }
+
+    .graphic {
+      position: absolute;
+      z-index: -1;
+      opacity: .12;
+      right: 5%;
+      top: 18%;
+      width: 52%;
+      aspect-ratio: 1;
+      border: 1px solid currentColor;
+      border-radius: 50%
+    }
+
+    .graphic:before,
+    .graphic:after {
+      content: "";
+      position: absolute;
+      inset: 15%;
+      border: 1px solid currentColor;
+      border-radius: 50%
+    }
+
+    .graphic:after {
+      inset: 32%
+    }
+
+    .project:nth-child(2) .graphic,
+    .project:nth-child(6) .graphic {
+      border-radius: 0;
+      transform: rotate(45deg);
+      border-width: 2px
+    }
+
+    .project:nth-child(3) .graphic,
+    .project:nth-child(7) .graphic {
+      opacity: .3;
+      border-style: dashed
+    }
+
+    .project:nth-child(4) .graphic {
+      border-radius: 0;
+      transform: rotate(45deg);
+      border-width: 2px
+    }
+
+    .project:nth-child(7) .graphic {
+      width: 34%;
+      top: 8%;
+      right: 4%;
+      opacity: .24
+    }
+
+    .timeline {
+      background: #d8d8d2
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8vw
+    }
+
+    .timeline-intro {
+      font-size: clamp(23px, 3vw, 38px);
+      line-height: 1.35;
+      letter-spacing: -.04em;
+      max-width: 470px
+    }
+
+    .timeline-items {
+      border-top: 1px solid var(--line)
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .timeline-item time {
+      font: 10px var(--mono);
+      color: var(--muted);
+      padding-top: 5px
+    }
+
+    .timeline-item h3 {
+      font-size: 18px;
+      letter-spacing: -.04em;
+      margin: 0 0 6px
+    }
+
+    .timeline-item p {
+      font-size: 12px;
+      line-height: 1.7;
+      color: #666960;
+      margin: 0
+    }
+
+    .toolkit {
+      background: var(--white)
+    }
+
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line)
+    }
+
+    .tool {
+      min-height: 130px;
+      padding: 20px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between
+    }
+
+    .tool small {
+      font: 9px var(--mono);
+      color: var(--muted);
+      text-transform: uppercase
+    }
+
+    .tool strong {
+      font-size: clamp(15px, 1.8vw, 22px);
+      letter-spacing: -.05em
+    }
+
+    .contact {
+      background: var(--paper);
+      color: var(--ink);
+      padding-bottom: 64px
+    }
+
+    .contact-card {
+      border-radius: 24px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 36px rgba(23, 24, 22, .06);
+      padding: clamp(26px, 4.5vw, 52px);
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: clamp(28px, 5vw, 56px);
+      align-items: stretch
+    }
+
+    .contact-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px
+    }
+
+    .contact-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--muted)
+    }
+
+    .contact-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 4px rgba(255, 76, 54, .14);
+      flex: none
+    }
+
+    .contact-main h2 {
+      font-size: clamp(34px, 4.8vw, 62px);
+      line-height: .96;
+      letter-spacing: -.075em;
+      font-weight: 800;
+      margin: 18px 0 18px
+    }
+
+    .contact-main h2 .accent {
+      color: var(--red)
+    }
+
+    .contact-lead {
+      font-size: clamp(14px, 1.3vw, 16px);
+      line-height: 1.7;
+      color: #555852;
+      max-width: 480px;
+      margin: 0
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 100px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--white);
+      font: 600 13px var(--sans);
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s, transform .2s
+    }
+
+    .btn-primary:hover {
+      background: var(--acid);
+      color: var(--ink);
+      border-color: var(--ink);
+      transform: translateY(-1px)
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 100px;
+      background: transparent;
+      border: 1px solid rgba(23, 24, 22, .25);
+      color: var(--ink);
+      font: 500 11px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: background .2s, border-color .2s, color .2s
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--red);
+      color: var(--red)
+    }
+
+    .contact-channels {
+      background: var(--ink);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between
+    }
+
+    .channels-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: #a4a79e;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, .14)
+    }
+
+    .channels-head span:first-child {
+      color: var(--acid)
+    }
+
+    .channel-list {
+      display: flex;
+      flex-direction: column
+    }
+
+    .channel-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .12)
+    }
+
+    .channel-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 4px
+    }
+
+    .channel-label {
+      font: 9px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: #9b9e95;
+      display: block;
+      margin-bottom: 4px
+    }
+
+    .channel-value {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      word-break: break-word;
+      transition: color .2s
+    }
+
+    .channel-value:hover {
+      color: var(--acid)
+    }
+
+    .copy-chip {
+      border: 1px solid rgba(255, 255, 255, .24);
+      background: transparent;
+      color: var(--white);
+      border-radius: 100px;
+      padding: 6px 12px;
+      font: 9px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      cursor: pointer;
+      flex: none;
+      transition: background .2s, color .2s, border-color .2s
+    }
+
+    .copy-chip:hover {
+      background: var(--acid);
+      color: var(--ink);
+      border-color: var(--acid)
+    }
+
+    .channel-arrow {
+      font: 13px var(--mono);
+      color: #9b9e95;
+      flex: none
+    }
+
+    footer {
+      background: var(--paper);
+      color: var(--muted);
+      padding: 25px var(--pad) 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font: 9px var(--mono);
+      text-transform: uppercase;
+      border-top: 1px solid var(--line)
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(23, 24, 22, .56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px)
+    }
+
+    .modal-backdrop.open {
+      display: flex
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 490px;
+      border-radius: 24px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 30px;
+      box-shadow: 0 24px 64px rgba(23, 24, 22, .22);
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font: 18px var(--sans);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background .2s, color .2s
+    }
+
+    .modal-close:hover {
+      background: var(--ink);
+      color: var(--acid)
+    }
+
+    .modal-eyebrow {
+      font: 500 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--red)
+    }
+
+    .modal-sheet h3 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -.05em;
+      margin: 8px 0 18px
+    }
+
+    .field {
+      margin-bottom: 14px
+    }
+
+    .field label {
+      display: block;
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 6px;
+      color: var(--muted)
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      font: 14px var(--sans);
+      color: var(--ink);
+      outline: none;
+      transition: border-color .2s, background .2s
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--ink);
+      background: #fff
+    }
+
+    .modal-foot {
+      padding-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      transform: translateY(80px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .3s cubic-bezier(.16, 1, .3, 1), opacity .3s ease
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1
+    }
+
+    .toast-inner {
+      padding: 12px 18px;
+      border-radius: 100px;
+      background: var(--ink);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, .14);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 11px var(--mono)
+    }
+
+    .toast-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--acid);
+      flex: none
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none
+    }
+
+    @keyframes slowspin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    @media(max-width:850px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-bottom: 110px
+      }
+
+      .hero-art {
+        position: absolute;
+        right: -10%;
+        top: 25%;
+        opacity: .28;
+        width: 55%;
+        pointer-events: none
+      }
+
+      .orbit {
+        width: 100%
+      }
+
+      .hero h1 {
+        font-size: clamp(65px, 17vw, 130px);
+        margin-top: 55px
+      }
+
+      .hero-bottom {
+        max-width: 560px
+      }
+
+      .hero-index {
+        bottom: 35px
+      }
+
+      .scroll-note {
+        bottom: 35px
+      }
+
+      .about-grid,
+      .timeline-grid,
+      .contact-card {
+        grid-template-columns: 1fr
+      }
+
+      .about-stamp {
+        max-width: 220px
+      }
+
+      .project {
+        min-height: 380px
+      }
+
+      .toolkit-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:560px) {
+      .topbar {
+        height: 66px
+      }
+
+      .nav {
+        gap: 13px;
+        font-size: 9px
+      }
+
+      .availability {
+        display: none
+      }
+
+      .hero {
+        min-height: 690px;
+        padding-top: 60px
+      }
+
+      .hero h1 {
+        font-size: clamp(62px, 18vw, 100px);
+        margin: 60px 0 28px
+      }
+
+      .hero-art {
+        top: 34%;
+        right: -26%;
+        width: 76%;
+        opacity: .18
+      }
+
+      .hero-bottom {
+        align-items: flex-start
+      }
+
+      .hero-bottom p {
+        font-size: 14px
+      }
+
+      .round-link {
+        width: 55px;
+        height: 55px
+      }
+
+      section {
+        padding: 82px 22px
+      }
+
+      .section-head {
+        margin-bottom: 42px
+      }
+
+      .section-head h2 {
+        font-size: 53px
+      }
+
+      .service {
+        grid-template-columns: 30px 1fr 25px;
+        gap: 12px;
+        padding: 22px 0
+      }
+
+      .service p {
+        grid-column: 2;
+        grid-row: 2
+      }
+
+      .service-arrow {
+        grid-column: 3;
+        grid-row: 1
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr
+      }
+
+      .project,
+      .project:nth-child(7) {
+        grid-column: auto;
+        min-height: 390px;
+        padding: 22px
+      }
+
+      .project h3 {
+        font-size: clamp(32px, 9.5vw, 46px)
+      }
+
+      .project:nth-child(7) .graphic {
+        width: 52%;
+        top: 18%;
+        right: 5%
+      }
+
+      .timeline-item {
+        grid-template-columns: 76px 1fr
+      }
+
+      .tool {
+        min-height: 105px;
+        padding: 14px
+      }
+
+      .contact-card {
+        padding: 20px
+      }
+
+      .contact-channels {
+        padding: 20px
+      }
+
+      .modal-sheet {
+        padding: 22px
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      *,
+      *:before,
+      *:after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none
+      }
+    }
   </style>
 </head>
+
 <body>
   <div class="noise"></div>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="Hafiz home">H<span>.</span></a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#work">Selected work</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#work">Selected work</a><a href="#toolkit">Toolkit</a><a
+        href="#contact">Contact</a>
     </nav>
     <div class="availability"><span class="pulse"></span> Open to opportunities</div>
   </header>
@@ -141,83 +1334,294 @@
     <section class="hero">
       <div>
         <div class="eyebrow">Independent mind · Ghana · 09°24′N 00°51′W</div>
-        <h1>CURIOUS<br><span class="outline">BY NATURE</span><span class="dot">.</span><br>BUILT TO<br>FIGURE IT<br><span class="outline">OUT.</span></h1>
+        <h1>CURIOUS<br><span class="outline">BY NATURE</span><span class="dot">.</span><br>BUILT TO<br>FIGURE
+          IT<br><span class="outline">OUT.</span></h1>
         <div class="hero-bottom">
-          <p>I'm <strong>Mohammed Hafiz</strong> — an IT graduate, hands-on problem solver and technology enthusiast. I like getting under the hood, understanding how things work, and making them work better.</p>
+          <p>I'm <strong>Mohammed Hafiz</strong> — an IT graduate, hands-on problem solver and technology enthusiast. I
+            like getting under the hood, understanding how things work, and making them work better.</p>
           <a class="round-link" href="#about" aria-label="Explore about Hafiz">↘</a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <div class="orbit"><span class="orbit-label">THINK · BUILD · REPAIR · REPEAT</span><div class="core">H/</div><span class="orbit-tag tag-a">SYSTEMS</span><span class="orbit-tag tag-b">CURIOSITY_01</span></div>
+        <div class="orbit"><span class="orbit-label">THINK · BUILD · REPAIR · REPEAT</span>
+          <div class="core">H/</div><span class="orbit-tag tag-a">SYSTEMS</span><span
+            class="orbit-tag tag-b">CURIOSITY_01</span>
+        </div>
       </div>
-      <div class="scroll-note">Scroll to explore</div><div class="hero-index">PORTFOLIO / 2026 — 001</div>
+      <div class="scroll-note">Scroll to explore</div>
+      <div class="hero-index">PORTFOLIO / 2026 — 001</div>
     </section>
 
     <section class="about" id="about">
-      <div class="section-head reveal"><div><div class="eyebrow">01 / A little about me</div><h2>Not just interested in tech. I want to understand it.</h2></div><div class="section-no">THE HUMAN SIDE</div></div>
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">01 / A little about me</div>
+          <h2>Not just interested in tech. I want to understand it.</h2>
+        </div>
+        <div class="section-no">THE HUMAN SIDE</div>
+      </div>
       <div class="about-grid">
-        <div class="about-stamp reveal"><div class="micro">Personal operating system</div><div class="stamp-symbol">H/IX</div><div class="stamp-bottom"><span>Curiosity is fuel</span><span>v. 2006—∞</span></div></div>
+        <div class="about-stamp reveal">
+          <div class="micro">Personal operating system</div>
+          <div class="stamp-symbol">H/IX</div>
+          <div class="stamp-bottom"><span>Curiosity is fuel</span><span>v. 2006—∞</span></div>
+        </div>
         <div class="about-copy reveal">
-          <p class="lead">I’m drawn to the space between <em>how technology works</em> and what people can actually do with it.</p>
-          <p>My path has moved between the classroom, the repair bench and the computer screen. I studied Information Technology at New Life College, built practical experience teaching ICT, and have spent years around mobile-device repair and everyday troubleshooting.</p>
-          <p>I enjoy exploring web technologies, cloud concepts, networking and cybersecurity. I’m at my best when I can learn by doing: take something apart, understand the moving pieces, then put it back together with a little more purpose.</p>
-          <div class="values"><span class="pill">Hands-on learner</span><span class="pill">Problem solver</span><span class="pill">Always experimenting</span><span class="pill">People first</span></div>
+          <p class="lead">I’m drawn to the space between <em>how technology works</em> and what people can actually do
+            with it.</p>
+          <p>My path has moved between the classroom, the repair bench and the computer screen. I studied Information
+            Technology at New Life College, built practical experience teaching ICT, and have spent years around
+            mobile-device repair and everyday troubleshooting.</p>
+          <p>I enjoy exploring web technologies, cloud concepts, networking and cybersecurity. I’m at my best when I can
+            learn by doing: take something apart, understand the moving pieces, then put it back together with a little
+            more purpose.</p>
+          <div class="values"><span class="pill">Hands-on learner</span><span class="pill">Problem solver</span><span
+              class="pill">Always experimenting</span><span class="pill">People first</span></div>
         </div>
       </div>
     </section>
 
     <section class="services" id="what-i-do">
-      <div class="section-head reveal"><div><div class="eyebrow">02 / Areas I explore</div><h2>A practical kind of curiosity.</h2></div><div class="section-no">INTERESTS → CAPABILITIES</div></div>
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">02 / Areas I explore</div>
+          <h2>A practical kind of curiosity.</h2>
+        </div>
+        <div class="section-no">INTERESTS → CAPABILITIES</div>
+      </div>
       <div class="service-list">
-        <div class="service reveal"><span class="service-num">01</span><h3>Device repair</h3><p>Mobile phone troubleshooting, hardware replacement and practical support for laptops and desktops.</p><span class="service-arrow">↗</span></div>
-        <div class="service reveal"><span class="service-num">02</span><h3>Web & digital</h3><p>WordPress, content management systems and building portfolio-style websites with a clear purpose.</p><span class="service-arrow">↗</span></div>
-        <div class="service reveal"><span class="service-num">03</span><h3>Systems & cloud</h3><p>Exploring servers, Linux, hosting, cloud-service models and the infrastructure behind digital products.</p><span class="service-arrow">↗</span></div>
-        <div class="service reveal"><span class="service-num">04</span><h3>Cyber & networks</h3><p>Foundational networking and cybersecurity knowledge, supported by Cisco learning and practical experimentation.</p><span class="service-arrow">↗</span></div>
-        <div class="service reveal"><span class="service-num">05</span><h3>Teaching & support</h3><p>Making technical ideas understandable through ICT teaching, documentation and patient problem-solving.</p><span class="service-arrow">↗</span></div>
+        <div class="service reveal"><span class="service-num">01</span>
+          <h3>Device repair</h3>
+          <p>Mobile phone troubleshooting, hardware replacement and practical support for laptops and desktops.</p><span
+            class="service-arrow">↗</span>
+        </div>
+        <div class="service reveal"><span class="service-num">02</span>
+          <h3>Web & digital</h3>
+          <p>WordPress, content management systems and building portfolio-style websites with a clear purpose.</p><span
+            class="service-arrow">↗</span>
+        </div>
+        <div class="service reveal"><span class="service-num">03</span>
+          <h3>Systems & cloud</h3>
+          <p>Exploring servers, Linux, hosting, cloud-service models and the infrastructure behind digital products.</p>
+          <span class="service-arrow">↗</span>
+        </div>
+        <div class="service reveal"><span class="service-num">04</span>
+          <h3>Cyber & networks</h3>
+          <p>Foundational networking and cybersecurity knowledge, supported by Cisco learning and practical
+            experimentation.</p><span class="service-arrow">↗</span>
+        </div>
+        <div class="service reveal"><span class="service-num">05</span>
+          <h3>Teaching & support</h3>
+          <p>Making technical ideas understandable through ICT teaching, documentation and patient problem-solving.</p>
+          <span class="service-arrow">↗</span>
+        </div>
       </div>
     </section>
 
     <section class="work" id="work">
-      <div class="section-head reveal"><div><div class="eyebrow">03 / Selected explorations</div><h2>Ideas I keep turning over.</h2><p class="work-intro">A few projects and technical directions that reflect what I like building. Some are ongoing experiments and concepts — not presented as finished products.</p></div><div class="section-no">WORK / PLAYGROUND</div></div>
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">03 / Selected work</div>
+          <h2>Things I’ve built &amp; shipped.</h2>
+          <p class="work-intro">A mix of web applications, campus systems, AI tools and client websites — each built to
+            solve a real, practical problem.</p>
+        </div>
+        <div class="section-no">WORK / PROJECTS</div>
+      </div>
       <div class="project-grid">
         <article class="project reveal">
-          <div class="project-top"><span>01 / Product concept</span><span>POS · Operations</span></div><div class="graphic"></div>
-          <div><h3>NinePos</h3><p>A three-sided point-of-sale concept connecting the customer, salesperson and shop owner — with role-aware workflows, visibility and accountability.</p></div>
-          <div class="project-foot"><span class="project-type">Product thinking · Web systems</span><span class="project-mark">N/</span></div>
+          <div class="project-top"><span>01 / Web application</span><span>Booking · Salon</span></div>
+          <div class="graphic"></div>
+          <div>
+            <h3>Elite Looks</h3>
+            <p>An online hair salon booking system where clients browse services, select available time slots and
+              schedule appointments, paired with booking management tools.</p>
+          </div>
+          <div class="project-foot">
+            <div class="project-meta">
+              <span class="project-type">Next.js · TypeScript · Firebase</span>
+              <div class="project-links">
+                <a href="https://elite-looks.vercel.app" target="_blank" rel="noreferrer">Live site ↗</a>
+                <a href="https://github.com/cyran-kyle/Elite-looks" target="_blank" rel="noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+            <a class="project-mark" href="https://elite-looks.vercel.app" target="_blank" rel="noreferrer"
+              aria-label="Open Elite Looks">↗</a>
+          </div>
         </article>
         <article class="project reveal">
-          <div class="project-top"><span>02 / Infrastructure</span><span>Automation · Hosting</span></div><div class="graphic"></div>
-          <div><h3>Levanter<br>× Pterodactyl</h3><p>Exploring WhatsApp bot automation, server management and the practical work of connecting APIs, hosting and administration.</p></div>
-          <div class="project-foot"><span class="project-type">Linux · APIs · Automation</span><span class="project-mark">↗</span></div>
+          <div class="project-top"><span>02 / Campus platform</span><span>Lost &amp; Found · Trust</span></div>
+          <div class="graphic"></div>
+          <div>
+            <h3>Campus Recovery<br>Network</h3>
+            <p>A trust-based lost-and-found platform built as a final-year project to help university students report,
+              verify and recover lost items with trust-score verification.</p>
+          </div>
+          <div class="project-foot">
+            <div class="project-meta">
+              <span class="project-type">TypeScript · Docker · Web app</span>
+              <div class="project-links">
+                <a href="https://campus-recovery-network.vercel.app" target="_blank" rel="noreferrer">Live site ↗</a>
+                <a href="https://github.com/cyran-kyle/campus-recovery-network" target="_blank" rel="noreferrer">GitHub
+                  ↗</a>
+              </div>
+            </div>
+            <a class="project-mark" href="https://campus-recovery-network.vercel.app" target="_blank" rel="noreferrer"
+              aria-label="Open Campus Recovery Network">◎</a>
+          </div>
         </article>
         <article class="project reveal">
-          <div class="project-top"><span>03 / Early-stage idea</span><span>Discovery · Community</span></div><div class="graphic"></div>
-          <div><h3>VibeRadar</h3><p>An event-discovery idea focused on helping people find tech events, campus activities and good things happening around Tamale.</p></div>
-          <div class="project-foot"><span class="project-type">AI · Discovery · Local tech</span><span class="project-mark">◎</span></div>
+          <div class="project-top"><span>03 / Civic &amp; security</span><span>Elections · Voting</span></div>
+          <div class="graphic"></div>
+          <div>
+            <h3>NLC Vote</h3>
+            <p>A containerized, cryptographically decoupled digital voting platform engineered for New Life College SRC
+              elections with secret ballots, duplicate prevention and WhatsApp OTP verification.</p>
+          </div>
+          <div class="project-foot">
+            <div class="project-meta">
+              <span class="project-type">TypeScript · Docker · WhatsApp OTP</span>
+              <div class="project-links">
+                <a href="https://github.com/cyran-kyle/nlc-vote" target="_blank" rel="noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+            <a class="project-mark" href="https://github.com/cyran-kyle/nlc-vote" target="_blank" rel="noreferrer"
+              aria-label="Open NLC Vote on GitHub">✓</a>
+          </div>
         </article>
         <article class="project reveal">
-          <div class="project-top"><span>04 / Ongoing practice</span><span>Web · Identity</span></div><div class="graphic"></div>
-          <div><h3>Digital<br>experiments</h3><p>Portfolio websites, CMS builds, visual design and small experiments that help me sharpen the way I think and create.</p></div>
-          <div class="project-foot"><span class="project-type">WordPress · Design · AI</span><span class="project-mark">✳</span></div>
+          <div class="project-top"><span>04 / Academic system</span><span>SIS · Role-based</span></div>
+          <div class="graphic"></div>
+          <div>
+            <h3>NLC SIS</h3>
+            <p>A full-stack Student Information System for New Life College with role-based portals, course registration
+              validation, assessment grading and a WhatsApp notification gateway.</p>
+          </div>
+          <div class="project-foot">
+            <div class="project-meta">
+              <span class="project-type">TypeScript · RBAC · WhatsApp API</span>
+              <div class="project-links">
+                <a href="https://github.com/cyran-kyle/nlc-sis" target="_blank" rel="noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+            <a class="project-mark" href="https://github.com/cyran-kyle/nlc-sis" target="_blank" rel="noreferrer"
+              aria-label="Open NLC SIS on GitHub">N/</a>
+          </div>
+        </article>
+        <article class="project reveal">
+          <div class="project-top"><span>05 / AI &amp; culture</span><span>Culinary · Guide</span></div>
+          <div class="graphic"></div>
+          <div>
+            <h3>Asanka</h3>
+            <p>“The Pot” — an AI Ghanaian culinary guide built with React and Google Generative AI to help users explore
+              local dishes, ingredients and cooking guidance.</p>
+          </div>
+          <div class="project-foot">
+            <div class="project-meta">
+              <span class="project-type">React · Gemini AI · Bootstrap</span>
+              <div class="project-links">
+                <a href="https://asanka-virid.vercel.app" target="_blank" rel="noreferrer">Live site ↗</a>
+                <a href="https://github.com/cyran-kyle/Asanka" target="_blank" rel="noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+            <a class="project-mark" href="https://asanka-virid.vercel.app" target="_blank" rel="noreferrer"
+              aria-label="Open Asanka">✳</a>
+          </div>
+        </article>
+        <article class="project reveal">
+          <div class="project-top"><span>06 / EdTech tool</span><span>Learning · AI</span></div>
+          <div class="graphic"></div>
+          <div>
+            <h3>Smart Study</h3>
+            <p>An interactive React and Express study app that helps students organize materials, extract text from
+              PDFs, DOCX and slides, track progress and boost retention.</p>
+          </div>
+          <div class="project-foot">
+            <div class="project-meta">
+              <span class="project-type">React · Express · MUI · AI</span>
+              <div class="project-links">
+                <a href="https://smart-study-ebon.vercel.app" target="_blank" rel="noreferrer">Live site ↗</a>
+                <a href="https://github.com/cyran-kyle/smart-study" target="_blank" rel="noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+            <a class="project-mark" href="https://smart-study-ebon.vercel.app" target="_blank" rel="noreferrer"
+              aria-label="Open Smart Study">↗</a>
+          </div>
+        </article>
+        <article class="project reveal">
+          <div class="project-top"><span>07 / Client website</span><span>Research · Consulting</span></div>
+          <div class="graphic"></div>
+          <div>
+            <h3>Trivanta Company Ltd</h3>
+            <p>A WordPress website for a monitoring &amp; evaluation, grant research and applied research consulting
+              firm supporting NGOs, researchers and development institutions with services, portfolio showcases and
+              research toolkits.</p>
+          </div>
+          <div class="project-foot">
+            <div class="project-meta">
+              <span class="project-type">WordPress · CMS · Production site</span>
+              <div class="project-links">
+                <a href="https://trivantacompanyltd.com/" target="_blank" rel="noreferrer">Visit website ↗</a>
+              </div>
+            </div>
+            <a class="project-mark" href="https://trivantacompanyltd.com/" target="_blank" rel="noreferrer"
+              aria-label="Visit Trivanta Company Ltd">↗</a>
+          </div>
         </article>
       </div>
     </section>
 
     <section class="timeline" id="journey">
-      <div class="section-head reveal"><div><div class="eyebrow">04 / The path so far</div><h2>Learning happens in the doing.</h2></div><div class="section-no">A SHORT TIMELINE</div></div>
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">04 / The path so far</div>
+          <h2>Learning happens in the doing.</h2>
+        </div>
+        <div class="section-no">A SHORT TIMELINE</div>
+      </div>
       <div class="timeline-grid">
-        <p class="timeline-intro reveal">Every experience has added another tool to the kit — from fixing devices to helping others understand technology.</p>
+        <p class="timeline-intro reveal">Every experience has added another tool to the kit — from fixing devices to
+          helping others understand technology.</p>
         <div class="timeline-items">
-          <div class="timeline-item reveal"><time>2022 — NOW</time><div><h3>Mobile & computer technician</h3><p>Part-time practical experience at Parinjani Mobile Phones: troubleshooting and replacing mobile hardware components, with some laptop and desktop repairs.</p></div></div>
-          <div class="timeline-item reveal"><time>2023</time><div><h3>Printing & IT attachment</h3><p>One-month attachment at Tropical Clear Printing, gaining exposure to a working digital-services environment.</p></div></div>
-          <div class="timeline-item reveal"><time>2024 — 2026</time><div><h3>BSc Information Technology</h3><p>New Life College, affiliated with the University for Development Studies, Tamale.</p></div></div>
-          <div class="timeline-item reveal"><time>2025 — 2026</time><div><h3>National Service · ICT Teacher</h3><p>Lamashegu Technical Institute. Taught ICT to SHS 1–3 and prepared lesson plans, assignments and examination questions.</p></div></div>
+          <div class="timeline-item reveal"><time>2022 — NOW</time>
+            <div>
+              <h3>Mobile & computer technician</h3>
+              <p>Part-time practical experience at Parinjani Mobile Phones: troubleshooting and replacing mobile
+                hardware components, with some laptop and desktop repairs.</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal"><time>2023</time>
+            <div>
+              <h3>Printing & IT attachment</h3>
+              <p>One-month attachment at Tropical Clear Printing, gaining exposure to a working digital-services
+                environment.</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal"><time>2024 — 2026</time>
+            <div>
+              <h3>BSc Information Technology</h3>
+              <p>New Life College, affiliated with the University for Development Studies, Tamale.</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal"><time>2025 — 2026</time>
+            <div>
+              <h3>National Service · ICT Teacher</h3>
+              <p>Lamashegu Technical Institute. Taught ICT to SHS 1–3 and prepared lesson plans, assignments and
+                examination questions.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="toolkit" id="toolkit">
-      <div class="section-head reveal"><div><div class="eyebrow">05 / The toolkit</div><h2>Things I work with. Things I’m learning.</h2></div><div class="section-no">CURRENT STACK</div></div>
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">05 / The toolkit</div>
+          <h2>Things I work with. Things I’m learning.</h2>
+        </div>
+        <div class="section-no">CURRENT STACK</div>
+      </div>
       <div class="toolkit-grid reveal">
         <div class="tool"><small>01 / Web</small><strong>WordPress & CMS</strong></div>
         <div class="tool"><small>02 / Systems</small><strong>Linux & Hosting</strong></div>
@@ -228,23 +1632,123 @@
         <div class="tool"><small>07 / Emerging</small><strong>AI & Prompting</strong></div>
         <div class="tool"><small>08 / Practice</small><strong>IT Support</strong></div>
       </div>
-      <p class="micro" style="margin-top:18px">A working toolkit — not a claim of mastery. Always learning, always improving.</p>
+      <p class="micro" style="margin-top:18px">A working toolkit — not a claim of mastery. Always learning, always
+        improving.</p>
     </section>
 
     <section class="contact" id="contact">
-      <div class="section-head reveal"><div><div class="eyebrow">06 / The next chapter</div><div class="section-no">LET'S CONNECT</div></div></div>
-      <h2>Have a problem<br>worth solving<span style="color:var(--white)">?</span><br>Let's talk.</h2>
-      <div class="contact-row">
-        <p>I’m open to IT opportunities, collaborations, hands-on learning environments and conversations with people building useful things.</p>
-        <div class="contact-links">
-          <a href="https://github.com/cyran-kyle" target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a href="https://www.credly.com/users/mohammed-hafiz-hassan" target="_blank" rel="noreferrer">Credentials ↗</a>
-          <a href="mailto:">Email — add address</a>
+      <div class="contact-card reveal">
+        <div class="contact-main">
+          <div>
+            <div class="contact-tag"><span class="contact-dot"></span><span>06 / The next chapter</span></div>
+            <h2>Have a problem worth solving<span class="accent">?</span><br>Let’s talk.</h2>
+            <p class="contact-lead">I’m Mohammed Hafiz — open to IT opportunities, web builds, systems support, hardware
+              repairs and honest conversations with people building useful things.</p>
+          </div>
+          <div class="contact-actions">
+            <button type="button" class="btn-primary" onclick="openContactSheet()">
+              <span>Write a note</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <a class="btn-secondary" href="https://wa.me/233596371001" target="_blank" rel="noreferrer">WhatsApp ↗</a>
+          </div>
+        </div>
+
+        <div class="contact-channels">
+          <div class="channels-head"><span>Direct channels</span><span>H/IX</span></div>
+          <div class="channel-list">
+            <div class="channel-item">
+              <div>
+                <span class="channel-label">01 / Email</span>
+                <a class="channel-value" href="mailto:mohammedmaltiti9@gmail.com">mohammedmaltiti9@gmail.com</a>
+              </div>
+              <button type="button" class="copy-chip"
+                onclick="copyText('mohammedmaltiti9@gmail.com', 'Email copied')">Copy</button>
+            </div>
+            <a class="channel-item" href="https://wa.me/233596371001" target="_blank" rel="noreferrer">
+              <div>
+                <span class="channel-label">02 / WhatsApp</span>
+                <span class="channel-value">wa.me/233596371001</span>
+              </div>
+              <span class="channel-arrow">↗</span>
+            </a>
+            <a class="channel-item" href="https://www.linkedin.com/in/mohammed-hafiz-maltiti-960517383/" target="_blank"
+              rel="noreferrer">
+              <div>
+                <span class="channel-label">03 / LinkedIn</span>
+                <span class="channel-value">Mohammed Hafiz Maltiti</span>
+              </div>
+              <span class="channel-arrow">↗</span>
+            </a>
+            <a class="channel-item" href="https://github.com/cyran-kyle" target="_blank" rel="noreferrer">
+              <div>
+                <span class="channel-label">04 / GitHub</span>
+                <span class="channel-value">@cyran-kyle</span>
+              </div>
+              <span class="channel-arrow">↗</span>
+            </a>
+            <a class="channel-item" href="https://www.credly.com/users/mohammed-hafiz-hassan" target="_blank"
+              rel="noreferrer">
+              <div>
+                <span class="channel-label">05 / Credentials</span>
+                <span class="channel-value">Credly Badges</span>
+              </div>
+              <span class="channel-arrow">↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
-  <footer><span>© 2026 Mohammed Hafiz Maltiti Hassan</span><span>Made with curiosity in Ghana · H/IX</span><a href="#top">Back to top ↑</a></footer>
+  <footer>
+    <span>© 2026 Mohammed Hafiz Maltiti Hassan</span>
+    <span>Made with curiosity in Ghana · H/IX</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <div id="contact-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+    <div class="modal-sheet">
+      <button type="button" class="modal-close" onclick="closeContactSheet()" aria-label="Close contact form">×</button>
+      <span class="modal-eyebrow">Direct note · H/IX</span>
+      <h3 id="contact-modal-title">Message Mohammed Hafiz</h3>
+      <form onsubmit="submitContactBrief(event)">
+        <div class="field">
+          <label for="c-name">Your name</label>
+          <input id="c-name" required type="text" placeholder="Name or team" />
+        </div>
+        <div class="field">
+          <label for="c-focus">Topic</label>
+          <select id="c-focus">
+            <option>Web or WordPress build</option>
+            <option>IT support &amp; systems</option>
+            <option>Device &amp; hardware repair</option>
+            <option>Teaching or collaboration</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-notes">Message</label>
+          <textarea id="c-notes" required rows="3" placeholder="Share a few details..."></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="submit" class="btn-primary">
+            <span>Copy note</span>
+          </button>
+          <button type="button" class="btn-secondary" onclick="sendViaWhatsApp()">
+            <span>Send on WhatsApp ↗</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <div class="toast-inner">
+      <span class="toast-dot"></span>
+      <span id="toast-msg">Updated</span>
+    </div>
+  </div>
+
   <script>
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -255,6 +1759,64 @@
       });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const contactModal = document.getElementById('contact-modal');
+    function openContactSheet() {
+      contactModal.classList.add('open');
+      setTimeout(() => document.getElementById('c-name').focus(), 40);
+    }
+    function closeContactSheet() {
+      contactModal.classList.remove('open');
+    }
+    function copyText(text, toastMessage) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(toastMessage)).catch(() => fallbackCopy(text, toastMessage));
+      } else {
+        fallbackCopy(text, toastMessage);
+      }
+    }
+    function fallbackCopy(text, toastMessage) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) { }
+      document.body.removeChild(ta);
+      showToast(toastMessage);
+    }
+    function buildNoteText() {
+      const name = document.getElementById('c-name').value.trim();
+      const focus = document.getElementById('c-focus').value;
+      const notes = document.getElementById('c-notes').value.trim();
+      return `Hi Mohammed Hafiz,\n\nFrom: ${name || 'Visitor'}\nTopic: ${focus}\nMessage: ${notes}`;
+    }
+    function submitContactBrief(e) {
+      e.preventDefault();
+      copyText(buildNoteText(), 'Note copied to clipboard');
+      closeContactSheet();
+    }
+    function sendViaWhatsApp() {
+      const text = encodeURIComponent(buildNoteText());
+      window.open(`https://wa.me/233596371001?text=${text}`, '_blank', 'noopener,noreferrer');
+      closeContactSheet();
+    }
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+    contactModal.addEventListener('click', e => {
+      if (e.target === contactModal) closeContactSheet();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeContactSheet();
+    });
   </script>
 </body>
+
 </html>
