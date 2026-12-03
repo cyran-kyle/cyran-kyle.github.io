@@ -2064,7 +2064,12 @@
         <div>
           <p class="timeline-intro reveal">Every experience has added another tool to the kit — from fixing devices to
             helping others understand technology.</p>
-          <button type="button" class="print-cv-btn reveal" onclick="window.print()">Save / Print CV ↗</button>
+          <div class="contact-actions reveal" style="margin-top:22px">
+            <a class="print-cv-btn" style="margin-top:0"
+              href="https://raw.githubusercontent.com/cyran-kyle/port/main/mycv.pdf"
+              download="Mohammed-Hafiz-CV.pdf" onclick="downloadCV(event)">Download CV ↓</a>
+            <button type="button" class="print-cv-btn" style="margin-top:0" onclick="window.print()">Print view ↗</button>
+          </div>
         </div>
         <div class="timeline-items">
           <div class="timeline-item reveal"><time>2022 — NOW</time>
@@ -2159,6 +2164,8 @@
               <span aria-hidden="true">↗</span>
             </button>
             <a class="btn-secondary" href="https://wa.me/233596371001" target="_blank" rel="noreferrer">WhatsApp ↗</a>
+            <a class="btn-secondary" href="https://raw.githubusercontent.com/cyran-kyle/port/main/mycv.pdf"
+              download="Mohammed-Hafiz-CV.pdf" onclick="downloadCV(event)">Download CV ↓</a>
           </div>
         </div>
 
@@ -2533,7 +2540,8 @@
       { title: 'Open LinkedIn profile', sub: 'Channel · Mohammed Hafiz Maltiti', run: () => window.open('https://www.linkedin.com/in/mohammed-hafiz-maltiti-960517383/', '_blank', 'noopener,noreferrer') },
       { title: 'Open GitHub (@cyran-kyle)', sub: 'Channel · Repositories & source code', run: () => window.open('https://github.com/cyran-kyle', '_blank', 'noopener,noreferrer') },
       { title: 'Toggle Paper / Ink theme', sub: 'Appearance · Switch light & dark mode', run: () => toggleTheme() },
-      { title: 'Save / Print CV', sub: 'Export · Clean print-ready resume', run: () => setTimeout(() => window.print(), 120) }
+      { title: 'Download CV (mycv.pdf)', sub: 'File · Download PDF from GitHub repo', run: () => downloadCV() },
+      { title: 'Print / Save CV view', sub: 'Export · Clean print-ready resume', run: () => setTimeout(() => window.print(), 120) }
     ];
     function openPalette() {
       paletteModal.classList.add('open');
@@ -2563,6 +2571,32 @@
       PALETTE_ITEMS[idx].run();
     }
     paletteInput.addEventListener('input', e => renderPalette(e.target.value));
+
+    async function downloadCV(e) {
+      if (e) e.preventDefault();
+      const rawUrl = 'https://raw.githubusercontent.com/cyran-kyle/port/main/mycv.pdf';
+      showToast('Fetching CV...');
+      try {
+        const res = await fetch(rawUrl);
+        if (!res.ok) throw new Error('Fetch failed');
+        const blob = await res.blob();
+        if (!blob.size) {
+          showToast('mycv.pdf is empty on GitHub — upload your PDF first');
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Mohammed-Hafiz-CV.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Downloading Mohammed-Hafiz-CV.pdf');
+      } catch (err) {
+        window.open(rawUrl, '_blank', 'noopener,noreferrer');
+      }
+    }
 
     let toastTimer;
     function showToast(msg) {
