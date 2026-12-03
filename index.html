@@ -6,8 +6,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#e9e9e5" />
   <meta name="description"
-    content="Mohammed Hafiz Maltiti Hassan — IT graduate, technology enthusiast, builder and problem solver based in Ghana." />
+    content="Mohammed Hafiz Maltiti Hassan — IT graduate, builder, systems tinkerer and problem solver based in Tamale, Ghana." />
+  <meta property="og:title" content="Hafiz — Curious by nature. Practical by design." />
+  <meta property="og:description"
+    content="IT graduate, web & systems builder, and hardware technician based in Ghana. Explore selected projects, timeline, and direct contact." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cyran-kyle.github.io/port/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171816'/%3E%3Ctext x='13' y='44' font-family='monospace' font-weight='700' font-size='34' fill='%23d5ff38'%3EH%3C/text%3E%3Ccircle cx='47' cy='41' r='5' fill='%23ff4c36'/%3E%3C/svg%3E" />
   <title>Hafiz — Curious by nature. Practical by design.</title>
+  <script>
+    if (localStorage.getItem('hafiz-theme') === 'ink') {
+      document.documentElement.classList.add('ink-mode');
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -25,6 +38,26 @@
       --mono: "DM Mono", monospace;
       --sans: "Manrope", Arial, sans-serif;
       --pad: clamp(22px, 5vw, 76px);
+    }
+
+    html.ink-mode {
+      --paper: #121311;
+      --ink: #efefea;
+      --muted: #9a9d94;
+      --line: rgba(239, 239, 234, .16);
+      --white: #1b1c19;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: var(--red);
+      z-index: 45;
+      pointer-events: none;
+      transition: width .08s linear
     }
 
     * {
@@ -110,6 +143,37 @@
       align-items: center;
       gap: 9px;
       text-transform: uppercase
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .top-chip {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 100px;
+      padding: 6px 11px;
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s
+    }
+
+    .top-chip:hover {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink)
+    }
+
+    html.ink-mode .top-chip:hover {
+      background: var(--acid);
+      color: #171816;
+      border-color: var(--acid)
     }
 
     .pulse {
@@ -257,6 +321,7 @@
       font: 9px var(--mono);
       text-transform: uppercase;
       background: var(--acid);
+      color: #171816;
       padding: 7px 10px;
       z-index: 2
     }
@@ -269,7 +334,14 @@
     .tag-b {
       bottom: 19%;
       left: -7%;
-      background: var(--white)
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--line)
+    }
+
+    html.ink-mode .core {
+      background: #0b0c0a;
+      color: var(--acid)
     }
 
     .hero-index {
@@ -330,6 +402,11 @@
       color: var(--white);
       position: relative;
       overflow: hidden
+    }
+
+    html.ink-mode .about {
+      background: #0b0c0a;
+      color: #f8f8f4
     }
 
     .about .eyebrow,
@@ -410,7 +487,8 @@
     }
 
     .services {
-      background: var(--acid)
+      background: var(--acid);
+      color: #171816
     }
 
     .services .eyebrow,
@@ -464,6 +542,75 @@
       background: var(--paper)
     }
 
+    .work-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: -24px 0 28px
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 100px;
+      padding: 9px 15px;
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink)
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink)
+    }
+
+    html.ink-mode .filter-btn.active {
+      background: var(--acid);
+      color: #171816;
+      border-color: var(--acid)
+    }
+
+    .project.is-hidden {
+      display: none
+    }
+
+    .project-grid.is-filtered .project:nth-child(7) {
+      grid-column: auto;
+      min-height: 440px
+    }
+
+    .project-grid.is-filtered .project.is-span {
+      grid-column: 1 / -1;
+      min-height: 360px
+    }
+
+    .project-note-btn {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0 0 2px;
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      border-bottom: 1px dashed currentColor;
+      opacity: .78;
+      cursor: pointer;
+      transition: opacity .2s
+    }
+
+    .project-note-btn:hover {
+      opacity: 1
+    }
+
     .work-intro {
       max-width: 420px;
       font-size: 14px;
@@ -502,7 +649,26 @@
     }
 
     .project:nth-child(4) {
-      background: #d5ff38
+      background: #d5ff38;
+      color: #171816
+    }
+
+    html.ink-mode .project:nth-child(2),
+    html.ink-mode .project:nth-child(6) {
+      background: #232520;
+      color: var(--ink)
+    }
+
+    html.ink-mode .project:nth-child(3),
+    html.ink-mode .project:nth-child(7) {
+      background: #0b0c0a;
+      color: #f8f8f4;
+      border: 1px solid rgba(255, 255, 255, .09)
+    }
+
+    html.ink-mode .project:nth-child(4) {
+      background: var(--acid);
+      color: #171816
     }
 
     .project:nth-child(7) {
@@ -667,6 +833,43 @@
       background: #d8d8d2
     }
 
+    html.ink-mode .timeline {
+      background: #171815
+    }
+
+    html.ink-mode .timeline-item p {
+      color: #a5a89d
+    }
+
+    .print-cv-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 100px;
+      padding: 11px 18px;
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s
+    }
+
+    .print-cv-btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink)
+    }
+
+    html.ink-mode .print-cv-btn:hover {
+      background: var(--acid);
+      color: #171816;
+      border-color: var(--acid)
+    }
+
     .timeline-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -741,6 +944,71 @@
     .tool strong {
       font-size: clamp(15px, 1.8vw, 22px);
       letter-spacing: -.05em
+    }
+
+    .credentials-strip {
+      margin-top: 26px;
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.25fr .75fr
+    }
+
+    .cred-box {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px
+    }
+
+    .cred-box + .cred-box {
+      border-left: 1px solid var(--line)
+    }
+
+    .cred-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font: 9px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted)
+    }
+
+    .cred-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -.04em;
+      margin: 0
+    }
+
+    .cred-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px
+    }
+
+    .cred-pill {
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: 6px 11px;
+      font: 10px var(--mono);
+      color: var(--ink)
+    }
+
+    .cred-link {
+      align-self: flex-start;
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 2px;
+      transition: color .2s
+    }
+
+    .cred-link:hover {
+      color: var(--red)
     }
 
     .contact {
@@ -1106,6 +1374,119 @@
       flex: none
     }
 
+    html.ink-mode .btn-primary {
+      background: var(--acid);
+      color: #171816;
+      border-color: var(--acid)
+    }
+
+    html.ink-mode .btn-primary:hover {
+      background: #fff;
+      color: #171816;
+      border-color: #fff
+    }
+
+    html.ink-mode .contact-lead {
+      color: #aeb1a7
+    }
+
+    html.ink-mode .contact-channels {
+      background: #0b0c0a;
+      border: 1px solid rgba(255, 255, 255, .1)
+    }
+
+    html.ink-mode .toast-inner {
+      background: #f8f8f4;
+      color: #171816
+    }
+
+    .case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 14px 0 18px
+    }
+
+    .case-tag {
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: 6px 11px;
+      font: 10px var(--mono);
+      text-transform: uppercase
+    }
+
+    .case-body {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ink);
+      opacity: .86;
+      margin: 0 0 14px
+    }
+
+    .case-points {
+      margin: 0 0 22px;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--muted)
+    }
+
+    .palette-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px
+    }
+
+    .palette-input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      font: 15px var(--sans);
+      color: var(--ink);
+      outline: none
+    }
+
+    .palette-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 300px;
+      overflow-y: auto
+    }
+
+    .palette-item {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: background .15s
+    }
+
+    .palette-item:hover {
+      background: var(--paper)
+    }
+
+    .palette-item strong {
+      display: block;
+      font-size: 13px
+    }
+
+    .palette-item small {
+      font: 10px var(--mono);
+      color: var(--muted)
+    }
+
     .reveal {
       opacity: 0;
       transform: translateY(24px);
@@ -1162,8 +1543,14 @@
 
       .about-grid,
       .timeline-grid,
-      .contact-card {
+      .contact-card,
+      .credentials-strip {
         grid-template-columns: 1fr
+      }
+
+      .cred-box + .cred-box {
+        border-left: 0;
+        border-top: 1px solid var(--line)
       }
 
       .about-stamp {
@@ -1185,12 +1572,17 @@
       }
 
       .nav {
-        gap: 13px;
+        gap: 11px;
         font-size: 9px
       }
 
       .availability {
         display: none
+      }
+
+      .top-chip {
+        padding: 5px 8px;
+        font-size: 9px
       }
 
       .hero {
@@ -1316,10 +1708,79 @@
         transform: none
       }
     }
+
+    @media print {
+      * {
+        box-shadow: none !important;
+        text-shadow: none !important
+      }
+
+      body {
+        background: #fff !important;
+        color: #000 !important
+      }
+
+      .noise,
+      .topbar,
+      .scroll-progress,
+      .hero-art,
+      .scroll-note,
+      .round-link,
+      .work-filters,
+      .project-mark,
+      .project-note-btn,
+      .print-cv-btn,
+      .copy-chip,
+      .contact-actions,
+      .modal-backdrop,
+      .toast,
+      footer a {
+        display: none !important
+      }
+
+      section {
+        padding: 24px 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+        border-bottom: 1px solid #ddd
+      }
+
+      .hero {
+        min-height: auto !important;
+        grid-template-columns: 1fr !important
+      }
+
+      .hero h1 {
+        font-size: 46px !important;
+        margin: 14px 0 !important
+      }
+
+      .hero h1 .outline {
+        color: #000 !important;
+        -webkit-text-stroke: 0 !important
+      }
+
+      .project,
+      .project:nth-child(n),
+      .contact-card,
+      .contact-channels {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #ccc !important;
+        min-height: auto !important;
+        break-inside: avoid
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important
+      }
+    }
   </style>
 </head>
 
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="noise"></div>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="Hafiz home">H<span>.</span></a>
@@ -1327,7 +1788,12 @@
       <a href="#about">About</a><a href="#work">Selected work</a><a href="#toolkit">Toolkit</a><a
         href="#contact">Contact</a>
     </nav>
-    <div class="availability"><span class="pulse"></span> Open to opportunities</div>
+    <div class="top-right">
+      <button type="button" class="top-chip" onclick="openPalette()" aria-label="Open quick jump menu">⌘K</button>
+      <button type="button" class="top-chip" id="theme-toggle" onclick="toggleTheme()"
+        aria-label="Toggle paper or ink theme"><span id="theme-label">INK</span></button>
+      <div class="availability"><span class="pulse"></span> Open to opportunities</div>
+    </div>
   </header>
 
   <main id="top">
@@ -1428,8 +1894,15 @@
         </div>
         <div class="section-no">WORK / PROJECTS</div>
       </div>
-      <div class="project-grid">
-        <article class="project reveal">
+      <div class="work-filters reveal" role="tablist" aria-label="Filter projects">
+        <button type="button" class="filter-btn active" data-filter="all">All (7)</button>
+        <button type="button" class="filter-btn" data-filter="web">Web Apps</button>
+        <button type="button" class="filter-btn" data-filter="systems">Systems</button>
+        <button type="button" class="filter-btn" data-filter="ai">AI</button>
+        <button type="button" class="filter-btn" data-filter="client">Client</button>
+      </div>
+      <div class="project-grid" id="project-grid">
+        <article class="project reveal" data-tags="web ai" data-project="elite-looks">
           <div class="project-top"><span>01 / Web application</span><span>Booking · Salon</span></div>
           <div class="graphic"></div>
           <div>
@@ -1443,13 +1916,14 @@
               <div class="project-links">
                 <a href="https://elite-looks.vercel.app" target="_blank" rel="noreferrer">Live site ↗</a>
                 <a href="https://github.com/cyran-kyle/Elite-looks" target="_blank" rel="noreferrer">GitHub ↗</a>
+                <button type="button" class="project-note-btn" onclick="openProjectModal('elite-looks')">Notes</button>
               </div>
             </div>
             <a class="project-mark" href="https://elite-looks.vercel.app" target="_blank" rel="noreferrer"
               aria-label="Open Elite Looks">↗</a>
           </div>
         </article>
-        <article class="project reveal">
+        <article class="project reveal" data-tags="web" data-project="campus-recovery">
           <div class="project-top"><span>02 / Campus platform</span><span>Lost &amp; Found · Trust</span></div>
           <div class="graphic"></div>
           <div>
@@ -1464,13 +1938,15 @@
                 <a href="https://campus-recovery-network.vercel.app" target="_blank" rel="noreferrer">Live site ↗</a>
                 <a href="https://github.com/cyran-kyle/campus-recovery-network" target="_blank" rel="noreferrer">GitHub
                   ↗</a>
+                <button type="button" class="project-note-btn"
+                  onclick="openProjectModal('campus-recovery')">Notes</button>
               </div>
             </div>
             <a class="project-mark" href="https://campus-recovery-network.vercel.app" target="_blank" rel="noreferrer"
               aria-label="Open Campus Recovery Network">◎</a>
           </div>
         </article>
-        <article class="project reveal">
+        <article class="project reveal" data-tags="systems" data-project="nlc-vote">
           <div class="project-top"><span>03 / Civic &amp; security</span><span>Elections · Voting</span></div>
           <div class="graphic"></div>
           <div>
@@ -1483,13 +1959,14 @@
               <span class="project-type">TypeScript · Docker · WhatsApp OTP</span>
               <div class="project-links">
                 <a href="https://github.com/cyran-kyle/nlc-vote" target="_blank" rel="noreferrer">GitHub ↗</a>
+                <button type="button" class="project-note-btn" onclick="openProjectModal('nlc-vote')">Notes</button>
               </div>
             </div>
             <a class="project-mark" href="https://github.com/cyran-kyle/nlc-vote" target="_blank" rel="noreferrer"
               aria-label="Open NLC Vote on GitHub">✓</a>
           </div>
         </article>
-        <article class="project reveal">
+        <article class="project reveal" data-tags="systems" data-project="nlc-sis">
           <div class="project-top"><span>04 / Academic system</span><span>SIS · Role-based</span></div>
           <div class="graphic"></div>
           <div>
@@ -1502,13 +1979,14 @@
               <span class="project-type">TypeScript · RBAC · WhatsApp API</span>
               <div class="project-links">
                 <a href="https://github.com/cyran-kyle/nlc-sis" target="_blank" rel="noreferrer">GitHub ↗</a>
+                <button type="button" class="project-note-btn" onclick="openProjectModal('nlc-sis')">Notes</button>
               </div>
             </div>
             <a class="project-mark" href="https://github.com/cyran-kyle/nlc-sis" target="_blank" rel="noreferrer"
               aria-label="Open NLC SIS on GitHub">N/</a>
           </div>
         </article>
-        <article class="project reveal">
+        <article class="project reveal" data-tags="ai" data-project="asanka">
           <div class="project-top"><span>05 / AI &amp; culture</span><span>Culinary · Guide</span></div>
           <div class="graphic"></div>
           <div>
@@ -1522,13 +2000,14 @@
               <div class="project-links">
                 <a href="https://asanka-virid.vercel.app" target="_blank" rel="noreferrer">Live site ↗</a>
                 <a href="https://github.com/cyran-kyle/Asanka" target="_blank" rel="noreferrer">GitHub ↗</a>
+                <button type="button" class="project-note-btn" onclick="openProjectModal('asanka')">Notes</button>
               </div>
             </div>
             <a class="project-mark" href="https://asanka-virid.vercel.app" target="_blank" rel="noreferrer"
               aria-label="Open Asanka">✳</a>
           </div>
         </article>
-        <article class="project reveal">
+        <article class="project reveal" data-tags="web ai" data-project="smart-study">
           <div class="project-top"><span>06 / EdTech tool</span><span>Learning · AI</span></div>
           <div class="graphic"></div>
           <div>
@@ -1542,13 +2021,14 @@
               <div class="project-links">
                 <a href="https://smart-study-ebon.vercel.app" target="_blank" rel="noreferrer">Live site ↗</a>
                 <a href="https://github.com/cyran-kyle/smart-study" target="_blank" rel="noreferrer">GitHub ↗</a>
+                <button type="button" class="project-note-btn" onclick="openProjectModal('smart-study')">Notes</button>
               </div>
             </div>
             <a class="project-mark" href="https://smart-study-ebon.vercel.app" target="_blank" rel="noreferrer"
               aria-label="Open Smart Study">↗</a>
           </div>
         </article>
-        <article class="project reveal">
+        <article class="project reveal" data-tags="client" data-project="trivanta">
           <div class="project-top"><span>07 / Client website</span><span>Research · Consulting</span></div>
           <div class="graphic"></div>
           <div>
@@ -1562,6 +2042,7 @@
               <span class="project-type">WordPress · CMS · Production site</span>
               <div class="project-links">
                 <a href="https://trivantacompanyltd.com/" target="_blank" rel="noreferrer">Visit website ↗</a>
+                <button type="button" class="project-note-btn" onclick="openProjectModal('trivanta')">Notes</button>
               </div>
             </div>
             <a class="project-mark" href="https://trivantacompanyltd.com/" target="_blank" rel="noreferrer"
@@ -1580,8 +2061,11 @@
         <div class="section-no">A SHORT TIMELINE</div>
       </div>
       <div class="timeline-grid">
-        <p class="timeline-intro reveal">Every experience has added another tool to the kit — from fixing devices to
-          helping others understand technology.</p>
+        <div>
+          <p class="timeline-intro reveal">Every experience has added another tool to the kit — from fixing devices to
+            helping others understand technology.</p>
+          <button type="button" class="print-cv-btn reveal" onclick="window.print()">Save / Print CV ↗</button>
+        </div>
         <div class="timeline-items">
           <div class="timeline-item reveal"><time>2022 — NOW</time>
             <div>
@@ -1631,6 +2115,30 @@
         <div class="tool"><small>06 / Creative</small><strong>CorelDRAW</strong></div>
         <div class="tool"><small>07 / Emerging</small><strong>AI & Prompting</strong></div>
         <div class="tool"><small>08 / Practice</small><strong>IT Support</strong></div>
+      </div>
+      <div class="credentials-strip reveal">
+        <div class="cred-box">
+          <div class="cred-head"><span>Cisco Networking Academy</span><span>7 Verified Badges</span></div>
+          <h3 class="cred-title">Junior Cybersecurity Analyst Career Path</h3>
+          <div class="cred-badges">
+            <span class="cred-pill">Ethical Hacker</span>
+            <span class="cred-pill">Network Defense</span>
+            <span class="cred-pill">Endpoint Security</span>
+            <span class="cred-pill">Cyber Threat Management</span>
+            <span class="cred-pill">Network Support &amp; Security</span>
+            <span class="cred-pill">Networking Basics</span>
+            <span class="cred-pill">Intro to Cybersecurity</span>
+          </div>
+        </div>
+        <div class="cred-box">
+          <div class="cred-head"><span>Google Developer Program</span><span>Credly</span></div>
+          <div>
+            <h3 class="cred-title">Android SDK Platform Tools &amp; GDG Tamale</h3>
+            <p class="micro" style="margin-top:8px;line-height:1.6">Build with AI · Google I/O Extended · Buildathon West Africa</p>
+          </div>
+          <a class="cred-link" href="https://www.credly.com/users/mohammed-hafiz-hassan" target="_blank"
+            rel="noreferrer">Verify on Credly ↗</a>
+        </div>
       </div>
       <p class="micro" style="margin-top:18px">A working toolkit — not a claim of mastery. Always learning, always
         improving.</p>
@@ -1734,11 +2242,35 @@
           <button type="submit" class="btn-primary">
             <span>Copy note</span>
           </button>
+          <button type="button" class="btn-secondary" onclick="sendViaEmail()">
+            <span>Email app ↗</span>
+          </button>
           <button type="button" class="btn-secondary" onclick="sendViaWhatsApp()">
-            <span>Send on WhatsApp ↗</span>
+            <span>WhatsApp ↗</span>
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div class="modal-sheet">
+      <button type="button" class="modal-close" onclick="closeProjectModal()" aria-label="Close project notes">×</button>
+      <span class="modal-eyebrow" id="project-modal-eyebrow">Project notes</span>
+      <h3 id="project-modal-title">Project</h3>
+      <div id="project-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="palette-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Quick jump menu">
+    <div class="modal-sheet">
+      <button type="button" class="modal-close" onclick="closePalette()" aria-label="Close quick jump menu">×</button>
+      <div class="palette-input-wrap">
+        <span class="modal-eyebrow" style="margin:0">⌘K</span>
+        <input id="palette-input" class="palette-input" type="text"
+          placeholder="Jump to section, project, or action..." />
+      </div>
+      <div id="palette-list" class="palette-list"></div>
     </div>
   </div>
 
@@ -1760,6 +2292,173 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+    // Scroll progress bar
+    const progressEl = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = max > 0 ? `${Math.min(100, (window.scrollY / max) * 100)}%` : '0%';
+    }, { passive: true });
+
+    // Paper / Ink theme toggle
+    const themeLabel = document.getElementById('theme-label');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    function syncThemeUI() {
+      const isInk = document.documentElement.classList.contains('ink-mode');
+      themeLabel.textContent = isInk ? 'PAPER' : 'INK';
+      if (themeMeta) themeMeta.setAttribute('content', isInk ? '#121311' : '#e9e9e5');
+    }
+    function toggleTheme() {
+      document.documentElement.classList.toggle('ink-mode');
+      const isInk = document.documentElement.classList.contains('ink-mode');
+      localStorage.setItem('hafiz-theme', isInk ? 'ink' : 'paper');
+      syncThemeUI();
+    }
+    syncThemeUI();
+
+    // Project category filter
+    const projectGrid = document.getElementById('project-grid');
+    const projectCards = Array.from(projectGrid.querySelectorAll('.project'));
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        const visible = [];
+        projectCards.forEach(card => {
+          card.classList.remove('is-span');
+          const match = filter === 'all' || card.dataset.tags.split(' ').includes(filter);
+          card.classList.toggle('is-hidden', !match);
+          if (match) {
+            card.classList.add('visible');
+            visible.push(card);
+          }
+        });
+        projectGrid.classList.toggle('is-filtered', filter !== 'all');
+        if (filter !== 'all' && visible.length % 2 === 1) {
+          visible[visible.length - 1].classList.add('is-span');
+        }
+      });
+    });
+
+    // Project case-study notes modal
+    const PROJECT_NOTES = {
+      'elite-looks': {
+        eyebrow: '01 / Web application',
+        title: 'Elite Looks',
+        summary: 'An online hair salon booking platform allowing clients to choose services, pick open time slots, and manage appointments cleanly.',
+        points: [
+          'Built with Next.js, React, TypeScript, Tailwind CSS and Radix UI primitives.',
+          'Uses Firebase for backend data & booking state alongside React Hook Form + Zod validation.',
+          'Includes Genkit / Google GenAI tooling for smart salon workflows.'
+        ],
+        tags: ['Next.js', 'TypeScript', 'Firebase', 'Radix UI', 'Genkit'],
+        live: 'https://elite-looks.vercel.app',
+        github: 'https://github.com/cyran-kyle/Elite-looks'
+      },
+      'campus-recovery': {
+        eyebrow: '02 / Campus platform',
+        title: 'Campus Recovery Network',
+        summary: 'A final-year project designed to help university students report, verify and recover lost items through trust-score verification.',
+        points: [
+          'Built around trust-score verification so rightful owners and finders can match safely.',
+          'Containerized with Docker and Docker Compose with a local database instance for offline development.',
+          'Written in TypeScript with a live web deployment on Vercel.'
+        ],
+        tags: ['TypeScript', 'Docker', 'Docker Compose', 'Web App'],
+        live: 'https://campus-recovery-network.vercel.app',
+        github: 'https://github.com/cyran-kyle/campus-recovery-network'
+      },
+      'nlc-vote': {
+        eyebrow: '03 / Civic & security',
+        title: 'NLC Vote',
+        summary: 'A containerized, cryptographically decoupled digital voting system built for New Life College SRC elections.',
+        points: [
+          'Replaces ad-hoc forms with secret ballot anonymity and duplicate-vote prevention.',
+          'Verifies voters via automated WhatsApp OTP through a Levanter Bot API Gateway on Pterodactyl VPS.',
+          'Includes an admin dashboard with Excel/CSV import/export, candidate photo uploads and live poll controls.'
+        ],
+        tags: ['TypeScript', 'Docker', 'WhatsApp OTP', 'Pterodactyl VPS'],
+        live: null,
+        github: 'https://github.com/cyran-kyle/nlc-vote'
+      },
+      'nlc-sis': {
+        eyebrow: '04 / Academic system',
+        title: 'NLC SIS',
+        summary: 'A full-stack Student Information System built for New Life College to streamline admissions, registration and grading.',
+        points: [
+          'Role-based portals for Admin, Approver, Lecturer, Student and Applicant workflows.',
+          'Supports automated course registration validation, faculty CSV mapping and continuous assessment grading.',
+          'Integrates a Levanter-inspired WhatsApp API gateway for institutional notifications.'
+        ],
+        tags: ['TypeScript', 'RBAC', 'CSV Mapping', 'WhatsApp Gateway'],
+        live: null,
+        github: 'https://github.com/cyran-kyle/nlc-sis'
+      },
+      'asanka': {
+        eyebrow: '05 / AI & culture',
+        title: 'Asanka (“The Pot”)',
+        summary: 'An AI Ghanaian culinary companion built to help users explore local dishes, ingredients and step-by-step cooking guidance.',
+        points: [
+          'Built with React and Bootstrap for fast, responsive browsing on mobile and desktop.',
+          'Powered by Google Generative AI (@google/generative-ai) for tailored culinary Q&A.',
+          'Deployed live on Vercel.'
+        ],
+        tags: ['React', 'Google Generative AI', 'Bootstrap'],
+        live: 'https://asanka-virid.vercel.app',
+        github: 'https://github.com/cyran-kyle/Asanka'
+      },
+      'smart-study': {
+        eyebrow: '06 / EdTech tool',
+        title: 'Smart Study',
+        summary: 'An interactive study platform helping students organize course materials, parse documents and stay on top of exam prep.',
+        points: [
+          'React + Material UI frontend paired with an Express backend.',
+          'Supports extracting study text from PDFs, DOCX, PowerPoint slides and images (pdf-parse, mammoth, pptx2json, tesseract.js).',
+          'Integrates Google Generative AI for interactive study assistance.'
+        ],
+        tags: ['React', 'Express', 'Material UI', 'Tesseract.js', 'Gemini AI'],
+        live: 'https://smart-study-ebon.vercel.app',
+        github: 'https://github.com/cyran-kyle/smart-study'
+      },
+      'trivanta': {
+        eyebrow: '07 / Client website',
+        title: 'Trivanta Company Ltd',
+        summary: 'Production WordPress website for a monitoring & evaluation, grant research and applied research consulting firm.',
+        points: [
+          'Presents consulting services, firm history, FAQs and portfolio work for NGOs and development institutions.',
+          'Features a Research Toolkits & Templates section with resources like proposal defense and ethical clearance templates.',
+          'Built and maintained on WordPress CMS.'
+        ],
+        tags: ['WordPress', 'CMS', 'Client Production'],
+        live: 'https://trivantacompanyltd.com/',
+        github: null
+      }
+    };
+
+    const projectModal = document.getElementById('project-modal');
+    function openProjectModal(id) {
+      const p = PROJECT_NOTES[id];
+      if (!p) return;
+      document.getElementById('project-modal-eyebrow').textContent = p.eyebrow;
+      document.getElementById('project-modal-title').textContent = p.title;
+      const tagsHtml = p.tags.map(t => `<span class="case-tag">${t}</span>`).join('');
+      const pointsHtml = p.points.map(pt => `<li>${pt}</li>`).join('');
+      const actions = [];
+      if (p.live) actions.push(`<a class="btn-primary" href="${p.live}" target="_blank" rel="noreferrer">Open live site ↗</a>`);
+      if (p.github) actions.push(`<a class="btn-secondary" href="${p.github}" target="_blank" rel="noreferrer">View on GitHub ↗</a>`);
+      document.getElementById('project-modal-body').innerHTML = `
+        <div class="case-tags">${tagsHtml}</div>
+        <p class="case-body">${p.summary}</p>
+        <ul class="case-points">${pointsHtml}</ul>
+        <div class="modal-foot">${actions.join('')}</div>
+      `;
+      projectModal.classList.add('open');
+    }
+    function closeProjectModal() {
+      projectModal.classList.remove('open');
+    }
+
+    // Contact sheet modal
     const contactModal = document.getElementById('contact-modal');
     function openContactSheet() {
       contactModal.classList.add('open');
@@ -1797,11 +2496,74 @@
       copyText(buildNoteText(), 'Note copied to clipboard');
       closeContactSheet();
     }
+    function sendViaEmail() {
+      const focus = document.getElementById('c-focus').value;
+      const subject = encodeURIComponent(`Portfolio Inquiry: ${focus}`);
+      const body = encodeURIComponent(buildNoteText());
+      window.location.href = `mailto:mohammedmaltiti9@gmail.com?subject=${subject}&body=${body}`;
+      closeContactSheet();
+    }
     function sendViaWhatsApp() {
       const text = encodeURIComponent(buildNoteText());
       window.open(`https://wa.me/233596371001?text=${text}`, '_blank', 'noopener,noreferrer');
       closeContactSheet();
     }
+
+    // Command Palette (Ctrl+K / Cmd+K)
+    const paletteModal = document.getElementById('palette-modal');
+    const paletteInput = document.getElementById('palette-input');
+    const paletteList = document.getElementById('palette-list');
+    const PALETTE_ITEMS = [
+      { title: 'About Mohammed Hafiz', sub: 'Section 01 · Background & mindset', run: () => { location.hash = '#about'; } },
+      { title: 'Areas I explore', sub: 'Section 02 · Device repair, Web, Systems, Cyber', run: () => { location.hash = '#what-i-do'; } },
+      { title: 'Selected work (7 projects)', sub: 'Section 03 · Filter & inspect builds', run: () => { location.hash = '#work'; } },
+      { title: 'Timeline & Education', sub: 'Section 04 · Parinjani, NLC, Lamashegu', run: () => { location.hash = '#journey'; } },
+      { title: 'Toolkit & Verified Badges', sub: 'Section 05 · Stack & Cisco / Google badges', run: () => { location.hash = '#toolkit'; } },
+      { title: 'Contact & Channels', sub: 'Section 06 · Email, WhatsApp, LinkedIn, GitHub', run: () => { location.hash = '#contact'; } },
+      { title: 'Project: Elite Looks', sub: 'Open project notes · Next.js & Firebase', run: () => openProjectModal('elite-looks') },
+      { title: 'Project: Campus Recovery Network', sub: 'Open project notes · TypeScript & Docker', run: () => openProjectModal('campus-recovery') },
+      { title: 'Project: NLC Vote', sub: 'Open project notes · SRC voting & WhatsApp OTP', run: () => openProjectModal('nlc-vote') },
+      { title: 'Project: NLC SIS', sub: 'Open project notes · Student Information System', run: () => openProjectModal('nlc-sis') },
+      { title: 'Project: Asanka', sub: 'Open project notes · AI Ghanaian Culinary Guide', run: () => openProjectModal('asanka') },
+      { title: 'Project: Smart Study', sub: 'Open project notes · React, Express & AI', run: () => openProjectModal('smart-study') },
+      { title: 'Project: Trivanta Company Ltd', sub: 'Open project notes · WordPress consulting site', run: () => openProjectModal('trivanta') },
+      { title: 'Write a quick note', sub: 'Action · Open direct message drawer', run: () => openContactSheet() },
+      { title: 'Copy email address', sub: 'Action · mohammedmaltiti9@gmail.com', run: () => copyText('mohammedmaltiti9@gmail.com', 'Email copied') },
+      { title: 'Message on WhatsApp', sub: 'Channel · wa.me/233596371001', run: () => window.open('https://wa.me/233596371001', '_blank', 'noopener,noreferrer') },
+      { title: 'Open LinkedIn profile', sub: 'Channel · Mohammed Hafiz Maltiti', run: () => window.open('https://www.linkedin.com/in/mohammed-hafiz-maltiti-960517383/', '_blank', 'noopener,noreferrer') },
+      { title: 'Open GitHub (@cyran-kyle)', sub: 'Channel · Repositories & source code', run: () => window.open('https://github.com/cyran-kyle', '_blank', 'noopener,noreferrer') },
+      { title: 'Toggle Paper / Ink theme', sub: 'Appearance · Switch light & dark mode', run: () => toggleTheme() },
+      { title: 'Save / Print CV', sub: 'Export · Clean print-ready resume', run: () => setTimeout(() => window.print(), 120) }
+    ];
+    function openPalette() {
+      paletteModal.classList.add('open');
+      paletteInput.value = '';
+      renderPalette('');
+      setTimeout(() => paletteInput.focus(), 30);
+    }
+    function closePalette() {
+      paletteModal.classList.remove('open');
+    }
+    function renderPalette(q) {
+      const term = q.trim().toLowerCase();
+      const matches = PALETTE_ITEMS.filter(item =>
+        item.title.toLowerCase().includes(term) || item.sub.toLowerCase().includes(term)
+      );
+      if (!matches.length) {
+        paletteList.innerHTML = `<div class="micro" style="padding:14px 4px">No matching section, project, or action.</div>`;
+        return;
+      }
+      paletteList.innerHTML = matches.map(item => {
+        const idx = PALETTE_ITEMS.indexOf(item);
+        return `<button type="button" class="palette-item" onclick="runPaletteItem(${idx})"><div><strong>${item.title}</strong><small>${item.sub}</small></div><span>↗</span></button>`;
+      }).join('');
+    }
+    function runPaletteItem(idx) {
+      closePalette();
+      PALETTE_ITEMS[idx].run();
+    }
+    paletteInput.addEventListener('input', e => renderPalette(e.target.value));
+
     let toastTimer;
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -1810,11 +2572,21 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
     }
-    contactModal.addEventListener('click', e => {
-      if (e.target === contactModal) closeContactSheet();
+
+    [contactModal, projectModal, paletteModal].forEach(modal => {
+      modal.addEventListener('click', e => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
     });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeContactSheet();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        paletteModal.classList.contains('open') ? closePalette() : openPalette();
+      } else if (e.key === 'Escape') {
+        closeContactSheet();
+        closeProjectModal();
+        closePalette();
+      }
     });
   </script>
 </body>
