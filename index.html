@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e9e9e5" />
+  <meta name="description" content="Mohammed Hafiz Maltiti Hassan — IT graduate, technology enthusiast, builder and problem solver based in Ghana." />
+  <title>Hafiz — Curious by nature. Practical by design.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#e9e9e5;--ink:#171816;--muted:#777a73;--line:rgba(23,24,22,.17);
+      --acid:#d5ff38;--red:#ff4c36;--white:#f8f8f4;--mono:"DM Mono",monospace;
+      --sans:"Manrope",Arial,sans-serif;--pad:clamp(22px,5vw,76px);
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}button{font:inherit}
+    ::selection{background:var(--acid);color:var(--ink)}
+    .noise{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+    .topbar{height:78px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5}
+    .brand{font-weight:800;letter-spacing:-.08em;font-size:23px}.brand span{color:var(--red)}
+    .nav{display:flex;gap:clamp(16px,3vw,42px);font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+    .nav a{opacity:.65;transition:opacity .2s}.nav a:hover{opacity:1}
+    .availability{font:10px var(--mono);display:flex;align-items:center;gap:9px;text-transform:uppercase}
+    .pulse{width:7px;height:7px;background:#76a51a;border-radius:50%;box-shadow:0 0 0 4px rgba(118,165,26,.13)}
+    .hero{min-height:calc(100svh - 78px);padding:clamp(54px,8vh,100px) var(--pad) 48px;display:grid;grid-template-columns:1.25fr .75fr;position:relative;overflow:hidden}
+    .eyebrow,.micro{font:10px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+    .hero h1{font-size:clamp(64px,11.5vw,174px);line-height:.82;letter-spacing:-.105em;margin:45px 0 32px;font-weight:800;position:relative;z-index:2}
+    .hero h1 .outline{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+    .hero h1 .dot{color:var(--red);-webkit-text-stroke:0}
+    .hero-bottom{display:flex;align-items:flex-end;gap:30px;max-width:670px}
+    .hero-bottom p{font-size:clamp(15px,1.45vw,19px);line-height:1.65;max-width:470px;margin:0}
+    .hero-bottom p strong{font-weight:800}
+    .round-link{width:74px;height:74px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;flex:none;transition:.3s}
+    .round-link:hover{background:var(--acid);transform:rotate(45deg)}
+    .hero-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:360px}
+    .orbit{width:min(34vw,430px);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;position:relative;display:grid;place-items:center;animation:slowspin 42s linear infinite}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid var(--line);border-radius:50%}
+    .orbit:before{inset:13%}.orbit:after{inset:29%}
+    .core{width:30%;aspect-ratio:1;background:var(--ink);color:var(--acid);display:grid;place-items:center;font:clamp(28px,4vw,52px) var(--mono);letter-spacing:-.12em;border-radius:50%;z-index:1;box-shadow:0 0 0 13px var(--paper),0 0 0 14px var(--line)}
+    .orbit-label{position:absolute;top:8%;left:50%;transform:translateX(-50%);font:9px var(--mono);letter-spacing:.13em;white-space:nowrap;background:var(--paper);padding:4px 9px}
+    .orbit-tag{position:absolute;font:9px var(--mono);text-transform:uppercase;background:var(--acid);padding:7px 10px;z-index:2}
+    .tag-a{top:24%;right:-4%}.tag-b{bottom:19%;left:-7%;background:var(--white)}
+    .hero-index{position:absolute;right:var(--pad);bottom:48px;font:10px var(--mono);color:var(--muted)}
+    .scroll-note{position:absolute;bottom:48px;left:var(--pad);font:10px var(--mono);text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}
+    .scroll-note:before{content:"";width:36px;height:1px;background:var(--ink)}
+    section{padding:clamp(80px,12vw,160px) var(--pad)}
+    .section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:25px;margin-bottom:65px}
+    .section-head h2{font-size:clamp(42px,7vw,94px);letter-spacing:-.085em;line-height:.92;margin:18px 0 0;max-width:800px}
+    .section-no{font:11px var(--mono);color:var(--muted);padding-top:5px}
+    .about{background:var(--ink);color:var(--white);position:relative;overflow:hidden}
+    .about .eyebrow,.about .section-no{color:#a4a79e}
+    .about-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:8vw;align-items:start}
+    .about-stamp{border:1px solid rgba(255,255,255,.25);aspect-ratio:1;max-width:310px;display:flex;flex-direction:column;justify-content:space-between;padding:22px;position:relative}
+    .stamp-symbol{font:clamp(55px,9vw,110px) var(--mono);letter-spacing:-.16em;color:var(--acid);line-height:1}
+    .stamp-bottom{display:flex;justify-content:space-between;font:9px var(--mono);color:#a4a79e;text-transform:uppercase}
+    .about-copy{max-width:760px}
+    .about-copy .lead{font-size:clamp(23px,3.1vw,42px);line-height:1.35;letter-spacing:-.045em;margin:0 0 30px}
+    .about-copy p:not(.lead){font-size:15px;line-height:1.9;color:#b9bcb3;max-width:660px}
+    .about-copy em{color:var(--acid);font-style:normal}
+    .values{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+    .pill{border:1px solid rgba(255,255,255,.24);border-radius:100px;padding:10px 15px;font:10px var(--mono);text-transform:uppercase;color:#d7d9d2}
+    .services{background:var(--acid)}
+    .services .eyebrow,.services .section-no{color:#555c35}
+    .service-list{border-top:1px solid rgba(23,24,22,.3)}
+    .service{display:grid;grid-template-columns:70px 1fr 1fr 35px;gap:25px;align-items:center;padding:27px 0;border-bottom:1px solid rgba(23,24,22,.3);transition:padding .25s}
+    .service:hover{padding-left:14px}
+    .service-num{font:11px var(--mono);color:#62694a}
+    .service h3{font-size:clamp(21px,3vw,34px);letter-spacing:-.06em;margin:0}
+    .service p{font-size:13px;line-height:1.65;color:#4e5438;max-width:400px;margin:0}
+    .service-arrow{font-size:23px;text-align:right}
+    .work{background:var(--paper)}
+    .work-intro{max-width:420px;font-size:14px;line-height:1.8;color:var(--muted);margin-top:18px}
+    .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .project{min-height:440px;background:var(--white);padding:28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;isolation:isolate}
+    .project:nth-child(2){background:#d8d8d2}.project:nth-child(3){background:#171816;color:white}.project:nth-child(4){background:#d5ff38}
+    .project-top{display:flex;justify-content:space-between;font:10px var(--mono);text-transform:uppercase;position:relative;z-index:2}
+    .project h3{font-size:clamp(32px,5vw,62px);line-height:.94;letter-spacing:-.08em;max-width:430px;margin:0;position:relative;z-index:2}
+    .project p{font-size:13px;line-height:1.7;max-width:380px;opacity:.72;position:relative;z-index:2}
+    .project-foot{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+    .project-type{font:9px var(--mono);text-transform:uppercase;letter-spacing:.1em}
+    .project-mark{width:84px;height:84px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font:20px var(--mono);transition:.35s}
+    .project:hover .project-mark{transform:rotate(45deg);background:var(--acid);color:var(--ink);border-color:var(--acid)}
+    .graphic{position:absolute;z-index:-1;opacity:.12;right:5%;top:18%;width:52%;aspect-ratio:1;border:1px solid currentColor;border-radius:50%}
+    .graphic:before,.graphic:after{content:"";position:absolute;inset:15%;border:1px solid currentColor;border-radius:50%}
+    .graphic:after{inset:32%}
+    .project:nth-child(2) .graphic{border-radius:0;transform:rotate(45deg);border-width:2px}
+    .project:nth-child(3) .graphic{opacity:.3;border-style:dashed}
+    .project:nth-child(4) .graphic{border-radius:0;transform:rotate(45deg);border-width:2px}
+    .timeline{background:#d8d8d2}
+    .timeline-grid{display:grid;grid-template-columns:1fr 1fr;gap:8vw}
+    .timeline-intro{font-size:clamp(23px,3vw,38px);line-height:1.35;letter-spacing:-.04em;max-width:470px}
+    .timeline-items{border-top:1px solid var(--line)}
+    .timeline-item{display:grid;grid-template-columns:100px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+    .timeline-item time{font:10px var(--mono);color:var(--muted);padding-top:5px}
+    .timeline-item h3{font-size:18px;letter-spacing:-.04em;margin:0 0 6px}
+    .timeline-item p{font-size:12px;line-height:1.7;color:#666960;margin:0}
+    .toolkit{background:var(--white)}
+    .toolkit-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+    .tool{min-height:130px;padding:20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
+    .tool small{font:9px var(--mono);color:var(--muted);text-transform:uppercase}
+    .tool strong{font-size:clamp(15px,1.8vw,22px);letter-spacing:-.05em}
+    .contact{background:var(--red);color:var(--ink);padding-bottom:38px}
+    .contact .eyebrow,.contact .section-no{color:#652b23}
+    .contact h2{font-size:clamp(55px,11vw,150px);line-height:.83;letter-spacing:-.105em;max-width:1050px;margin:35px 0 55px}
+    .contact-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;border-top:1px solid rgba(23,24,22,.35);padding-top:24px}
+    .contact-row p{font-size:14px;line-height:1.7;max-width:350px}
+    .contact-links{display:flex;gap:10px;flex-wrap:wrap}
+    .contact-links a{border:1px solid rgba(23,24,22,.55);padding:13px 17px;border-radius:100px;font:10px var(--mono);text-transform:uppercase;transition:.2s}
+    .contact-links a:hover{background:var(--ink);color:white}
+    footer{background:var(--red);padding:25px var(--pad) 35px;display:flex;justify-content:space-between;gap:20px;font:9px var(--mono);text-transform:uppercase;border-top:1px solid rgba(23,24,22,.35)}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @keyframes slowspin{to{transform:rotate(360deg)}}
+    @media(max-width:850px){
+      .hero{grid-template-columns:1fr;min-height:auto;padding-bottom:110px}.hero-art{position:absolute;right:-10%;top:25%;opacity:.28;width:55%;pointer-events:none}.orbit{width:100%}.hero h1{font-size:clamp(65px,17vw,130px);margin-top:55px}.hero-bottom{max-width:560px}.hero-index{bottom:35px}.scroll-note{bottom:35px}
+      .about-grid,.timeline-grid{grid-template-columns:1fr}.about-stamp{max-width:220px}.project{min-height:380px}.toolkit-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:560px){
+      .topbar{height:66px}.nav{gap:13px;font-size:9px}.availability{display:none}
+      .hero{min-height:690px;padding-top:60px}.hero h1{font-size:clamp(62px,18vw,100px);margin:60px 0 28px}.hero-art{top:34%;right:-26%;width:76%;opacity:.18}.hero-bottom{align-items:flex-start}.hero-bottom p{font-size:14px}.round-link{width:55px;height:55px}
+      section{padding:82px 22px}.section-head{margin-bottom:42px}.section-head h2{font-size:53px}.service{grid-template-columns:30px 1fr 25px;gap:12px;padding:22px 0}.service p{grid-column:2;grid-row:2}.service-arrow{grid-column:3;grid-row:1}.project-grid{grid-template-columns:1fr}.project{min-height:390px;padding:22px}.project h3{font-size:48px}.timeline-item{grid-template-columns:76px 1fr}.tool{min-height:105px;padding:14px}.contact h2{font-size:clamp(58px,17vw,92px)}.contact-row{align-items:flex-start;flex-direction:column}.contact-links a{padding:12px 14px}footer{flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Hafiz home">H<span>.</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#work">Selected work</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="availability"><span class="pulse"></span> Open to opportunities</div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Independent mind · Ghana · 09°24′N 00°51′W</div>
+        <h1>CURIOUS<br><span class="outline">BY NATURE</span><span class="dot">.</span><br>BUILT TO<br>FIGURE IT<br><span class="outline">OUT.</span></h1>
+        <div class="hero-bottom">
+          <p>I'm <strong>Mohammed Hafiz</strong> — an IT graduate, hands-on problem solver and technology enthusiast. I like getting under the hood, understanding how things work, and making them work better.</p>
+          <a class="round-link" href="#about" aria-label="Explore about Hafiz">↘</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit"><span class="orbit-label">THINK · BUILD · REPAIR · REPEAT</span><div class="core">H/</div><span class="orbit-tag tag-a">SYSTEMS</span><span class="orbit-tag tag-b">CURIOSITY_01</span></div>
+      </div>
+      <div class="scroll-note">Scroll to explore</div><div class="hero-index">PORTFOLIO / 2026 — 001</div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="section-head reveal"><div><div class="eyebrow">01 / A little about me</div><h2>Not just interested in tech. I want to understand it.</h2></div><div class="section-no">THE HUMAN SIDE</div></div>
+      <div class="about-grid">
+        <div class="about-stamp reveal"><div class="micro">Personal operating system</div><div class="stamp-symbol">H/IX</div><div class="stamp-bottom"><span>Curiosity is fuel</span><span>v. 2006—∞</span></div></div>
+        <div class="about-copy reveal">
+          <p class="lead">I’m drawn to the space between <em>how technology works</em> and what people can actually do with it.</p>
+          <p>My path has moved between the classroom, the repair bench and the computer screen. I studied Information Technology at New Life College, built practical experience teaching ICT, and have spent years around mobile-device repair and everyday troubleshooting.</p>
+          <p>I enjoy exploring web technologies, cloud concepts, networking and cybersecurity. I’m at my best when I can learn by doing: take something apart, understand the moving pieces, then put it back together with a little more purpose.</p>
+          <div class="values"><span class="pill">Hands-on learner</span><span class="pill">Problem solver</span><span class="pill">Always experimenting</span><span class="pill">People first</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="what-i-do">
+      <div class="section-head reveal"><div><div class="eyebrow">02 / Areas I explore</div><h2>A practical kind of curiosity.</h2></div><div class="section-no">INTERESTS → CAPABILITIES</div></div>
+      <div class="service-list">
+        <div class="service reveal"><span class="service-num">01</span><h3>Device repair</h3><p>Mobile phone troubleshooting, hardware replacement and practical support for laptops and desktops.</p><span class="service-arrow">↗</span></div>
+        <div class="service reveal"><span class="service-num">02</span><h3>Web & digital</h3><p>WordPress, content management systems and building portfolio-style websites with a clear purpose.</p><span class="service-arrow">↗</span></div>
+        <div class="service reveal"><span class="service-num">03</span><h3>Systems & cloud</h3><p>Exploring servers, Linux, hosting, cloud-service models and the infrastructure behind digital products.</p><span class="service-arrow">↗</span></div>
+        <div class="service reveal"><span class="service-num">04</span><h3>Cyber & networks</h3><p>Foundational networking and cybersecurity knowledge, supported by Cisco learning and practical experimentation.</p><span class="service-arrow">↗</span></div>
+        <div class="service reveal"><span class="service-num">05</span><h3>Teaching & support</h3><p>Making technical ideas understandable through ICT teaching, documentation and patient problem-solving.</p><span class="service-arrow">↗</span></div>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <div class="section-head reveal"><div><div class="eyebrow">03 / Selected explorations</div><h2>Ideas I keep turning over.</h2><p class="work-intro">A few projects and technical directions that reflect what I like building. Some are ongoing experiments and concepts — not presented as finished products.</p></div><div class="section-no">WORK / PLAYGROUND</div></div>
+      <div class="project-grid">
+        <article class="project reveal">
+          <div class="project-top"><span>01 / Product concept</span><span>POS · Operations</span></div><div class="graphic"></div>
+          <div><h3>NinePos</h3><p>A three-sided point-of-sale concept connecting the customer, salesperson and shop owner — with role-aware workflows, visibility and accountability.</p></div>
+          <div class="project-foot"><span class="project-type">Product thinking · Web systems</span><span class="project-mark">N/</span></div>
+        </article>
+        <article class="project reveal">
+          <div class="project-top"><span>02 / Infrastructure</span><span>Automation · Hosting</span></div><div class="graphic"></div>
+          <div><h3>Levanter<br>× Pterodactyl</h3><p>Exploring WhatsApp bot automation, server management and the practical work of connecting APIs, hosting and administration.</p></div>
+          <div class="project-foot"><span class="project-type">Linux · APIs · Automation</span><span class="project-mark">↗</span></div>
+        </article>
+        <article class="project reveal">
+          <div class="project-top"><span>03 / Early-stage idea</span><span>Discovery · Community</span></div><div class="graphic"></div>
+          <div><h3>VibeRadar</h3><p>An event-discovery idea focused on helping people find tech events, campus activities and good things happening around Tamale.</p></div>
+          <div class="project-foot"><span class="project-type">AI · Discovery · Local tech</span><span class="project-mark">◎</span></div>
+        </article>
+        <article class="project reveal">
+          <div class="project-top"><span>04 / Ongoing practice</span><span>Web · Identity</span></div><div class="graphic"></div>
+          <div><h3>Digital<br>experiments</h3><p>Portfolio websites, CMS builds, visual design and small experiments that help me sharpen the way I think and create.</p></div>
+          <div class="project-foot"><span class="project-type">WordPress · Design · AI</span><span class="project-mark">✳</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="timeline" id="journey">
+      <div class="section-head reveal"><div><div class="eyebrow">04 / The path so far</div><h2>Learning happens in the doing.</h2></div><div class="section-no">A SHORT TIMELINE</div></div>
+      <div class="timeline-grid">
+        <p class="timeline-intro reveal">Every experience has added another tool to the kit — from fixing devices to helping others understand technology.</p>
+        <div class="timeline-items">
+          <div class="timeline-item reveal"><time>2022 — NOW</time><div><h3>Mobile & computer technician</h3><p>Part-time practical experience at Parinjani Mobile Phones: troubleshooting and replacing mobile hardware components, with some laptop and desktop repairs.</p></div></div>
+          <div class="timeline-item reveal"><time>2023</time><div><h3>Printing & IT attachment</h3><p>One-month attachment at Tropical Clear Printing, gaining exposure to a working digital-services environment.</p></div></div>
+          <div class="timeline-item reveal"><time>2024 — 2026</time><div><h3>BSc Information Technology</h3><p>New Life College, affiliated with the University for Development Studies, Tamale.</p></div></div>
+          <div class="timeline-item reveal"><time>2025 — 2026</time><div><h3>National Service · ICT Teacher</h3><p>Lamashegu Technical Institute. Taught ICT to SHS 1–3 and prepared lesson plans, assignments and examination questions.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolkit" id="toolkit">
+      <div class="section-head reveal"><div><div class="eyebrow">05 / The toolkit</div><h2>Things I work with. Things I’m learning.</h2></div><div class="section-no">CURRENT STACK</div></div>
+      <div class="toolkit-grid reveal">
+        <div class="tool"><small>01 / Web</small><strong>WordPress & CMS</strong></div>
+        <div class="tool"><small>02 / Systems</small><strong>Linux & Hosting</strong></div>
+        <div class="tool"><small>03 / Infrastructure</small><strong>Networking</strong></div>
+        <div class="tool"><small>04 / Security</small><strong>Cybersecurity</strong></div>
+        <div class="tool"><small>05 / Hardware</small><strong>Device Repair</strong></div>
+        <div class="tool"><small>06 / Creative</small><strong>CorelDRAW</strong></div>
+        <div class="tool"><small>07 / Emerging</small><strong>AI & Prompting</strong></div>
+        <div class="tool"><small>08 / Practice</small><strong>IT Support</strong></div>
+      </div>
+      <p class="micro" style="margin-top:18px">A working toolkit — not a claim of mastery. Always learning, always improving.</p>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="section-head reveal"><div><div class="eyebrow">06 / The next chapter</div><div class="section-no">LET'S CONNECT</div></div></div>
+      <h2>Have a problem<br>worth solving<span style="color:var(--white)">?</span><br>Let's talk.</h2>
+      <div class="contact-row">
+        <p>I’m open to IT opportunities, collaborations, hands-on learning environments and conversations with people building useful things.</p>
+        <div class="contact-links">
+          <a href="https://github.com/cyran-kyle" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.credly.com/users/mohammed-hafiz-hassan" target="_blank" rel="noreferrer">Credentials ↗</a>
+          <a href="mailto:">Email — add address</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><span>© 2026 Mohammed Hafiz Maltiti Hassan</span><span>Made with curiosity in Ghana · H/IX</span><a href="#top">Back to top ↑</a></footer>
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
